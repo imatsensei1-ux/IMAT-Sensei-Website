@@ -137,7 +137,7 @@ nav.open{display:flex}nav a{padding:10px 0}nav .btn{margin-top:8px}}
       <a href="../results/">Results</a>
       <a href="../blog/">Guides</a>
       <a href="../mock-bank/">Student login</a>
-      <a class="btn sm" href="../#diagnostic">Free diagnostic</a>
+      <a class="btn sm" href="../diagnostic/">Free diagnostic</a>
     </nav>
   </div>
 </header>
@@ -173,12 +173,12 @@ var SPLIT=[[.5,.25,.15,.1],[.35,.3,.2,.15],[.1,.35,.35,.2]];
 var NONEU=[['Mar to Apr','Start your ISEE Parificato documents','Home-country income documents take 2 to 4 months. It is the step most students miss, and you need it for the DSU scholarship.','isee-parificato'],
 ['Apr to May','Pre-enrol on Universitaly','Non-EU applicants choose one university, so pick it carefully.','imat-universities-compared'],
 ['May to Jun','Submit documents to the Italian embassy or consulate','Your pre-enrolment and school diploma go to the Italian embassy or consulate that covers your country.','non-eu-application-timeline'],
-['July','Register for the IMAT','Register on Universitaly, pay the fee and confirm your test centre.','non-eu-application-timeline'],
+['Late Aug to early Sep','Register for the IMAT','Register on Universitaly, pay the fee and confirm your test centre. In 2026 the window was 26 August to 9 September.','non-eu-application-timeline'],
 ['Exam day','Sit the IMAT','60 questions in 100 minutes (2026 format). Watch for the official 2027 date.','imat-scoring-strategy'],
 ['After results','Check the ranking and enrol','Non-EU rankings are published by each university. Enrol within the deadline your university gives.','non-eu-application-timeline'],
 ['Oct to Nov','Apply for the DSU scholarship','Submit your ISEE Parificato and rent contract on your region\'s scholarship portal.','dsu-scholarship']];
 var EU=[['Mar to Apr','Prepare your ISEE (or ISEE Parificato)','If your family income is outside Italy you need the ISEE Parificato, which takes 2 to 4 months.','isee-parificato'],
-['July','Register for the IMAT on Universitaly','EU applicants rank several universities in order of preference.','eu-vs-non-eu-admissions'],
+['Late Aug to early Sep','Register for the IMAT on Universitaly','EU applicants rank several universities in order of preference. In 2026 the window was 26 August to 9 September.','eu-vs-non-eu-admissions'],
 ['Exam day','Sit the IMAT','60 questions in 100 minutes (2026 format). Watch for the official 2027 date.','imat-scoring-strategy'],
 ['After results','Follow the national ranking','EU places move through a national ranking with several rounds. Check it at every update and enrol on time.','eu-vs-non-eu-admissions'],
 ['Oct to Nov','Apply for the DSU scholarship','Submit your ISEE and rent contract on your region\'s scholarship portal.','dsu-scholarship']];
@@ -206,7 +206,7 @@ function render(p,full){
   if(!full){
     h='<div class="teaser rv in"><span class="tag">Your roadmap is ready</span><h2 style="margin-top:12px">'+p.weeks+' weeks, about '+p.total+' study hours, 4 phases</h2><p class="lead" style="margin:0 auto">Tell us where to send a copy and your full plan opens right here.</p></div><div class="gate" id="rmlead"></div>';
     out.innerHTML=h;out.hidden=false;out.scrollIntoView({block:'start'});
-    ISLead.mount(document.getElementById('rmlead'),{source:'roadmap',applicant:p.ap,askType:false,cta:'Show my full roadmap',details:function(){return{months:p.mo,hours_per_week:p.hr,level:p.lv,weakest:p.wk,applicant:p.ap}},onDone:function(){try{sessionStorage.setItem('isRmLead','1')}catch(e){}render(p,true)}});
+    ISLead.mount(document.getElementById('rmlead'),{source:'roadmap',applicant:p.ap,askType:false,cta:'Show my full roadmap',details:function(){return{months:p.mo,hours_per_week:p.hr,level:p.lv,weakest:p.wk,applicant:p.ap,weeks:p.weeks,hours_total:p.total,link:rlink(p)}},onDone:function(){try{sessionStorage.setItem('isRmLead','1')}catch(e){}render(p,true)}});
     return;
   }
   h+='<div class="rsum"><div><b>'+p.weeks+'</b><span>weeks until the IMAT</span></div><div><b>'+p.total+'</b><span>study hours available</span></div><div><b>'+p.hr+'</b><span>hours a week</span></div><div><b>'+(p.ap==='eu'?'EU':'Non-EU')+'</b><span>admissions route</span></div></div>';
@@ -215,11 +215,16 @@ function render(p,full){
   h+='<h2>Your study plan</h2>'+p.phases.map(function(ph,i){return '<div class="phase"><span class="pn">'+(i+1)+'</span><h3>'+ph[0]+'</h3><p class="wk">'+wk(ph[1][0],ph[1][1])+'</p><ul>'+ph[2].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'}).join('');
   var steps=p.ap==='eu'?EU:NONEU;
   h+='<div class="adm"><h2>Your admissions checklist ('+(p.ap==='eu'?'EU':'non-EU')+')</h2><p>Typical timing from recent years. Exact dates change every year, so always confirm them on Universitaly and your university\'s website.'+(p.country&&p.ap!=='eu'?' For '+p.country.replace(/[<>&]/g,'')+', use the Italian embassy or consulate that covers your city.':'')+'</p><ol>'+steps.map(function(s){return '<li><b>'+s[0]+'</b><span>'+s[1]+'<small>'+s[2]+' <a href="'+B+'blog/'+s[3]+'/">Read the guide</a></small></span></li>'}).join('')+'</ol></div>';
-  h+='<div class="rmtools"><button class="btn ghost sm" type="button" onclick="window.print()">Save as PDF or print</button><a class="btn sm" href="'+B+'#diagnostic">Take the free diagnostic</a><a class="btn ghost sm" href="'+WA+'">Ask Yousaf about your plan</a><button class="btn ghost sm" type="button" id="rmagain">Change my answers</button></div>';
+  h+='<div class="rmtools"><button class="btn ghost sm" type="button" onclick="window.print()">Save as PDF or print</button><a class="btn sm" href="'+B+'diagnostic/">Take the free diagnostic</a><a class="btn ghost sm" href="'+WA+'">Ask Yousaf about your plan</a><button class="btn ghost sm" type="button" id="rmagain">Change my answers</button></div>';
   h+='<div class="cta2"><div><h2>Want this plan done with you?</h2><p>Our programs give you the lectures, the 2,000+ question mock bank, 10 full mocks and the mistake book that this roadmap is built around.</p></div><div class="btns"><a class="btn" href="'+B+'#programs">See the programs</a><a class="btn ghost" href="'+B+'books/">Start with the books</a></div></div>';
   out.innerHTML=h;out.hidden=false;f.hidden=true;out.scrollIntoView({block:'start'});
   document.getElementById('rmagain').addEventListener('click',function(){out.hidden=true;f.hidden=false;f.scrollIntoView({block:'start'})});
 }
+function rlink(p){return location.origin+location.pathname+'#rm='+[p.ap,p.mo,p.hr,p.lv,p.wk,encodeURIComponent(p.country||'')].join('.')}
+(function(){var m=location.hash.match(/^#rm=([a-z_]+)\.(\d+)\.(\d+)\.(\d)\.([a-z]+)\.(.*)$/);if(!m)return;
+  [['ap',m[1]],['mo',m[2]],['hr',m[3]],['lv',m[4]],['wk',m[5]]].forEach(function(x){var r=f.querySelector('[name='+x[0]+'][value="'+x[1]+'"]');if(r)r.checked=true});
+  try{f.country.value=decodeURIComponent(m[6])}catch(e){}
+  try{sessionStorage.setItem('isRmLead','1')}catch(e){}P=plan();f.hidden=true;render(P,true)})();
 f.addEventListener('submit',function(e){e.preventDefault();P=plan();var done=false;try{done=sessionStorage.getItem('isRmLead')==='1'}catch(x){}
   f.hidden=true;render(P,done)});
 }</script>
@@ -239,8 +244,8 @@ footer :focus-visible{outline-color:#fff}
   <div class="wrap">
     <div class="fgrid">
       <div><div class="fbrand"><img src="../assets/img/logo.png" alt="" width="44" height="44" loading="lazy">IMAT Sensei</div><p>Structured IMAT preparation for students applying to English-taught medical schools in Italy.</p></div>
-      <div><h4>Prepare</h4><ul><li><a href="../#diagnostic">Free diagnostic</a></li><li><a href="../roadmap/">Free roadmap</a></li><li><a href="../books/">Books</a></li><li><a href="../#programs">Programs</a></li><li><a href="../results/">Results</a></li></ul></div>
-      <div><h4>Learn</h4><ul><li><a href="../blog/">Guides</a></li><li><a href="../#calculator">University calculator</a></li><li><a href="../#faq">FAQ</a></li><li><a href="../#method">How it works</a></li></ul></div>
+      <div><h4>Prepare</h4><ul><li><a href="../diagnostic/">Free diagnostic</a></li><li><a href="../roadmap/">Free roadmap</a></li><li><a href="../books/">Books</a></li><li><a href="../#programs">Programs</a></li><li><a href="../results/">Results</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="../blog/">Guides</a></li><li><a href="../universities/">University guides</a></li><li><a href="../#calculator">University calculator</a></li><li><a href="../#faq">FAQ</a></li><li><a href="../#method">How it works</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="https://wa.me/message/SCJN34K5T4C3E1">WhatsApp</a></li><li><a href="mailto:imatsensei1@gmail.com">imatsensei1@gmail.com</a></li><li><a href="https://youtube.com/@yousafsmaid">YouTube: 50+ free videos</a></li><li><a href="https://www.instagram.com/imat_sensei/">Instagram: @imat_sensei</a></li><li><a href="../mock-bank/">Student login</a></li></ul></div>
     </div>
     <div class="fbot"><span>&copy; <span id="yr">2026</span> IMAT Sensei</span><span>Independent exam preparation, not affiliated with MUR or CINECA.</span></div>
