@@ -102,7 +102,14 @@ body.no-bear .slot{display:none}
 @keyframes bfloat{50%{translate:0 -14px}}
 @media (max-width:980px){.books{grid-template-columns:1fr;padding:30px 24px}.shelf{--w:118px;--gap:58px;height:270px;order:-1}}
 @media (max-width:420px){.shelf{--w:96px;--gap:46px;height:220px}}
-</style><style>
+{{OFFERCSS}}
+</style><style>.proofrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 22px;margin:0 0 26px;padding:16px 22px;border-radius:18px;background:var(--navy);color:#fff;text-decoration:none;box-shadow:var(--shadow)}
+.proofrow .pl{font-weight:700}.proofrow .ps{display:flex;gap:18px}.proofrow .ps b{font:800 1.5rem var(--hd);color:#f0cd7c;letter-spacing:-.02em}.proofrow .pg{color:#b9c9ef;font-weight:600}.proofrow:hover .pg{color:#fff}
+.promise{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0 8px}.promise .pc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 24px;border-left:4px solid #14a46c}
+.promise .pk{font:700 .74rem var(--bd);letter-spacing:.06em;text-transform:uppercase;color:#0f8a5a}.promise h3{margin:6px 0 6px;font-size:1.15rem}.promise p{margin:0;color:var(--mute)}
+.mbonly{display:flex;flex-wrap:wrap;gap:18px 30px;align-items:center;justify-content:space-between;margin-top:22px;padding:24px 28px;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.mbonly>div:first-child{flex:1 1 380px}.mbonly h3{margin:10px 0 6px;font-size:1.3rem}.mbonly p{margin:0;color:var(--mute)}.mbonly .mbp{text-align:right}.mbonly .price{font:800 2.4rem var(--hd);margin:0 0 8px;color:var(--ink)}.mbonly .price small{font:500 .95rem var(--bd);color:var(--mute);margin-left:6px}
+@media (max-width:760px){.promise{grid-template-columns:1fr}.mbonly .mbp{text-align:left}}</style><style>
 .bkgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:40px}
 .bk2{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow)}.bk2 img{width:100%;height:auto;border-radius:4px 8px 8px 4px;box-shadow:0 14px 24px -14px #0008}
 .bk2 h3{font-size:1rem;margin:12px 0 4px}.bk2 p{color:var(--mute);font-size:.88rem;margin:0}
@@ -163,6 +170,10 @@ nav.open{display:flex}nav a{padding:10px 0}nav .btn{margin-top:8px}}
         <img class="cov" style="--i:4" src="../assets/img/book-physics.webp" alt="" width="300" height="479" loading="lazy">
       </div>
     </div>
+<div class="mbonly rv">
+  <div><span class="tag">Just the practice</span><h3>Mock bank only</h3><p>All 2,000+ practice questions with explanations, 10 full-length timed mocks, the mistake book and your performance analysis. No lectures or books: for students who already know the content and want exam practice.</p></div>
+  <div class="mbp"><p class="price">&euro;129<small>one-time</small></p><a class="btn sm" href="https://wa.me/message/SCJN34K5T4C3E1">Ask about the mock bank</a></div>
+</div>
 <div class="bkgrid"><article class="bk2 rv"><img src="../assets/img/book-biology.webp" alt="Cover of IMAT Biology: complete preparation guide by Yousaf Smaid" width="300" height="479" loading="lazy"><div><h3>IMAT Biology</h3><p>Cell biology, genetics, human physiology and more, with diagrams and high-yield questions.</p></div></article><article class="bk2 rv"><img src="../assets/img/book-chemistry.webp" alt="Cover of IMAT Chemistry: complete preparation guide by Yousaf Smaid" width="300" height="479" loading="lazy"><div><h3>IMAT Chemistry</h3><p>General, inorganic and organic chemistry, with reaction maps and timed practice.</p></div></article><article class="bk2 rv"><img src="../assets/img/book-physics.webp" alt="Cover of IMAT Physics: complete preparation guide by Yousaf Smaid" width="300" height="479" loading="lazy"><div><h3>IMAT Physics</h3><p>Mechanics to electricity, with formula sheets and worked exam-style examples.</p></div></article><article class="bk2 rv"><img src="../assets/img/book-maths.webp" alt="Cover of IMAT Mathematics: complete preparation guide by Yousaf Smaid" width="300" height="479" loading="lazy"><div><h3>IMAT Mathematics</h3><p>The highest-impact IMAT maths topics, with strategy for every question type.</p></div></article><article class="bk2 rv"><img src="../assets/img/book-logic.webp" alt="Cover of IMAT Logical reasoning: complete preparation guide by Yousaf Smaid" width="300" height="479" loading="lazy"><div><h3>IMAT Logical reasoning</h3><p>Logic maps, practice sets and test simulations for the reasoning section.</p></div></article></div>
 </div></section>
 <section class="sec alt" id="free-biology"><div class="wrap fb2">
