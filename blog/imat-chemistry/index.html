@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IMAT Chemistry: Deep Notes on Every High-Yield Topic — Calculations and Theory | IMAT Sensei</title>
+<meta name="description" content="2024 was stoichiometry-dominated. 2025 flipped to pure theory. Full deep-dive into both styles: stoichiometry walkthroughs, pH and redox calculations, equilibrium theory, bonding, periodic trends, and organic chemistry basics.">
+<link rel="canonical" href="https://imatsensei.com/blog/imat-chemistry/">
+<meta name="theme-color" content="#0b1d3a">
+<link rel="icon" type="image/png" href="../../assets/img/favicon.png"><link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<meta property="og:type" content="article"><meta property="og:url" content="https://imatsensei.com/blog/imat-chemistry/"><meta property="og:site_name" content="IMAT Sensei">
+<meta property="og:title" content="IMAT Chemistry: Deep Notes on Every High-Yield Topic — Calculations and Theory | IMAT Sensei"><meta property="og:description" content="2024 was stoichiometry-dominated. 2025 flipped to pure theory. Full deep-dive into both styles: stoichiometry walkthroughs, pH and redox calculations, equilibrium theory, bonding, periodic trends, and organic chemistry basics."><meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "IMAT Chemistry: Deep Notes on Every High-Yield Topic — Calculations and Theory", "description": "15 questions, 22.5 points. The style changes year to year. You must master both — here is exactly what to study.", "url": "https://imatsensei.com/blog/imat-chemistry/", "author": {"@type": "Person", "name": "Yousaf Smaid"}, "publisher": {"@type": "Organization", "name": "IMAT Sensei", "logo": {"@type": "ImageObject", "url": "https://imatsensei.com/assets/img/logo.png"}}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://imatsensei.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://imatsensei.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "IMAT Chemistry: Deep Notes on Every High-Yield Topic — Calculations and Theory", "item": "https://imatsensei.com/blog/imat-chemistry/"}]}]</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--navy:#0b1d3a;--navy2:#123068;--blue:#2457f5;--blue-d:#1a3fc0;--gold:#d4a94e;
+--bg:light-dark(#ffffff,#081429);--paper:light-dark(#f3f6fc,#0d1d3b);--card:light-dark(#ffffff,#10234a);--ink:light-dark(#0e1a33,#e9eefb);--mute:light-dark(#4d5d7a,#a9b8d6);
+--line:light-dark(#dbe3f0,#223761);--sky:light-dark(#e7eeff,#18305e);--link:light-dark(#2457f5,#8fb0ff);--ok:#14a46c;--bad:#e5484d;--mid:#e09b00;
+--hd:"Sora",system-ui,sans-serif;--bd:"Plus Jakarta Sans",system-ui,sans-serif;--r:18px;--shadow:0 1px 2px #0b1d3a14,0 12px 32px -12px #0b1d3a30}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{position:relative;margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--bd);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--hd);line-height:1.1;margin:0 0 .5em;letter-spacing:-.02em}
+h1{font-size:clamp(2.3rem,5.2vw,3.9rem);font-weight:800}h2{font-size:clamp(1.8rem,3.6vw,2.7rem);font-weight:700}h3{font-size:1.18rem;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 1em}a{color:var(--link)}img{max-width:100%}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;background:var(--blue);color:#fff;text-decoration:none;font:700 1rem var(--bd);padding:12px 24px;border-radius:12px;border:2px solid var(--blue);cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s;box-shadow:0 8px 22px -8px #2457f5aa}
+.btn:hover{background:var(--blue-d);transform:translateY(-2px)}.btn svg{width:18px;height:18px}
+.btn.ghost{background:transparent;color:var(--link);border-color:currentColor;box-shadow:none}.btn.ghost:hover{background:var(--sky)}
+.btn.sm{min-height:44px;padding:8px 18px;font-size:.95rem}
+.lead{font-size:1.2rem;color:var(--mute);max-width:60ch}
+.tag{display:inline-block;font:700 .78rem var(--bd);padding:4px 10px;border-radius:999px;background:var(--sky);color:var(--link)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:0;background:var(--navy);color:#fff;padding:10px 14px;z-index:30}.skip:focus{left:8px;top:8px}
+section{position:relative}.sec{padding:96px 0}.alt{background:var(--paper)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;margin-bottom:40px}.head p{margin:0}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.js .rv.in{opacity:1;transform:none}
+.slot{position:relative;flex:none}
+.rm .slot:not(.hs){display:none}.rm .dxbox{grid-template-columns:1fr}
+body.no-bear .slot{display:none}
+@media (max-width:819px){.slot:not([data-m]){display:none}.sec{padding:64px 0}.head{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+</style>
+<style>
+.phero{background:var(--navy);color:#fff;padding:140px 0 64px;position:relative;overflow:hidden;isolation:isolate}
+.phero::before{content:"";position:absolute;width:620px;height:620px;border-radius:50%;background:#2457f5;filter:blur(90px);opacity:.45;right:-180px;top:-260px;z-index:-1}
+.phero h1{color:#fff;font-size:clamp(2rem,4.4vw,3.2rem);max-width:22ch}.phero .lead{color:#c8d6f7}
+.crumb{font-size:.9rem;color:#9fb3e0;margin:0 0 16px}.crumb a{color:#c8d6f7}
+.phero .tag{background:#ffffff1a;color:#cfe0ff}
+.meta{color:#a8bbe6;font-size:.92rem;margin:0}
+</style><style>
+.srch{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;max-width:640px}
+.srch input{flex:1 1 280px;min-height:52px;border-radius:14px;border:0;padding:0 18px;font:500 1rem var(--bd);background:#fff;color:#0e1a33}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 .95rem var(--bd);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.feat{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:22px}
+.feat .fv{background:linear-gradient(135deg,#2457f5,#0b1d3a);color:#fff;padding:32px;display:flex;flex-direction:column;justify-content:center}
+.feat .fv b{font:800 4rem var(--hd);line-height:1;letter-spacing:-.03em}.feat .fv span{color:#cfdcff}
+.feat .fb{padding:30px}.feat h2{font-size:1.6rem;margin:10px 0}.feat p{color:var(--mute)}
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.bc{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);transition:transform .25s,border-color .25s}
+.bc:hover,.feat:hover{transform:translateY(-3px);border-color:var(--link)}
+.bk{display:flex;gap:10px;align-items:center;font:700 .8rem var(--bd);color:var(--link)}.bk i{font-style:normal;color:var(--mute);font-weight:500}
+.bc h3{margin:12px 0 8px;font-size:1.06rem;line-height:1.3}.bc p{color:var(--mute);font-size:.93rem;margin:0 0 14px}.go{margin-top:auto;font-weight:700;color:var(--link)}
+.bc[hidden]{display:none}.none{display:none;padding:30px;text-align:center;color:var(--mute)}.none.show{display:block}
+.side{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:56px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.panel h2{font-size:1.15rem;margin:0 0 12px}
+.co{width:100%;border-collapse:collapse;font-size:.93rem}.co th,.co td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}.co th{color:var(--mute);font-weight:600}.co td:nth-child(n+2),.co th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+.co .up{color:var(--mute)}.co .dn{color:var(--bad)}
+.tlx{list-style:none;padding:0;margin:0}.tlx li{display:grid;padding:9px 0 9px 16px;border-left:2px solid var(--line);position:relative}.tlx li::before{content:"";position:absolute;left:-6px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.tlx b{font:700 .85rem var(--bd);color:var(--link)}.tlx .wt{font-weight:600}.tlx .nt{color:var(--mute);font-size:.88rem}
+.ol{list-style:none;padding:0;margin:0}.ol li{margin:8px 0}.ol a{font-weight:600}
+.src2{font-size:.82rem;color:var(--mute);margin:10px 0 0}
+.cta2{margin-top:56px;background:var(--navy);color:#fff;border-radius:24px;padding:36px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.cta2 h2{color:#fff;margin:0 0 6px;font-size:1.6rem}.cta2 p{color:#c8d6f7;margin:0;max-width:52ch}.cta2 .btns{display:flex;gap:10px;flex-wrap:wrap}.cta2 .btn.ghost{color:#fff;border-color:#ffffff66}
+@media (max-width:980px){.bgrid,.side{grid-template-columns:1fr 1fr}.feat{grid-template-columns:1fr}}
+@media (max-width:640px){.bgrid,.side{grid-template-columns:1fr}}
+</style><style>
+.agrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;align-items:start}
+.prose{font-size:1.06rem;max-width:72ch}.prose h2{font-size:1.55rem;margin:1.8em 0 .5em}.prose h2:first-child{margin-top:0}.prose h3{font-size:1.15rem;margin:1.5em 0 .4em}
+.prose ul,.prose ol{padding-left:1.3em}.prose li{margin:.35em 0}.prose strong{color:var(--ink)}
+.prose .at{width:100%;border-collapse:collapse;font-size:.94rem;margin:1.2em 0;display:block;overflow-x:auto}
+.prose .at th{background:var(--navy);color:#fff;text-align:left;padding:10px 12px;font:700 .82rem var(--bd);white-space:nowrap}
+.prose .at td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}.prose .at tr:nth-child(even) td{background:var(--paper)}
+.tip,.warn,.info{padding:14px 18px;border-radius:14px;margin:1.2em 0;border-left:4px solid}
+.tip{background:light-dark(#eefbf3,#0f2a20);border-color:#14a46c}.warn{background:light-dark(#fff7e6,#2d2310);border-color:#e09b00}.info{background:light-dark(#eef3ff,#14264a);border-color:#2457f5}
+.aside{position:sticky;top:96px;display:grid;gap:16px}
+.acard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}.acard h2{font-size:1.1rem;margin:0 0 8px}.acard p{color:var(--mute);font-size:.95rem}.acard .btn{width:100%;margin-top:6px}
+.acard.dark{background:var(--navy);color:#fff;border-color:var(--navy)}.acard.dark h2{color:#fff}.acard.dark p{color:#c8d6f7}
+.toc{list-style:none;padding:0;margin:0;font-size:.93rem}.toc li{margin:6px 0}.toc a{color:var(--mute);text-decoration:none}.toc a:hover{color:var(--link);text-decoration:underline}
+.disc{margin-top:36px;padding:16px 18px;border-radius:14px;background:var(--paper);color:var(--mute);font-size:.9rem}
+.rel{margin-top:56px}.rel h2{font-size:1.4rem}
+@media (max-width:980px){.agrid{grid-template-columns:1fr}.aside{position:static}}
+</style>
+</head>
+<body>
+<script>document.body.className='js'</script>
+<a class="skip" href="#main">Skip to content</a>
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,box-shadow .3s;padding-top:env(safe-area-inset-top,0)}
+.top.solid{background:#0b1d3aee;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 6px 20px #0003}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:72px;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:800 1.2rem var(--hd);letter-spacing:-.01em}.brand img{width:42px;height:42px;border-radius:50%}
+nav{display:flex;align-items:center;gap:26px}nav a{color:#d3defa;text-decoration:none;font-weight:500;font-size:.98rem}nav a:hover{color:#fff}
+nav .btn{color:#fff}.menu{display:none;background:none;border:1px solid #ffffff40;color:#fff;border-radius:10px;min-height:44px;padding:0 16px;font:600 1rem var(--bd)}
+.top :focus-visible{outline-color:#fff}
+@media (max-width:899px){.menu{display:inline-flex;align-items:center}
+nav{display:none;position:absolute;top:100%;left:0;right:0;background:#0b1d3a;flex-direction:column;align-items:stretch;gap:4px;padding:12px 22px 22px;box-shadow:0 14px 24px #0005}
+nav.open{display:flex}nav a{padding:10px 0}nav .btn{margin-top:8px}}
+</style>
+<header class="top" id="top">
+  <div class="wrap bar">
+    <a class="brand" href="#main" aria-label="IMAT Sensei home"><img src="../../assets/img/logo.png" alt="" width="42" height="42">IMAT Sensei</a>
+    <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="../../#platform">Platform</a>
+      <a href="../../#programs">Programs</a>
+      <a href="../../blog/">Guides</a>
+      <a href="../../#faq">FAQ</a>
+      <a href="../../mock-bank/">Student login</a>
+      <a class="btn sm" href="../../#diagnostic">Free diagnostic</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="phero"><div class="wrap">
+<p class="crumb"><a href="../../">Home</a> / <a href="../../blog/">Guides</a> / Exam</p>
+<span class="tag">Chemistry</span><h1 style="margin-top:14px">IMAT Chemistry: Deep Notes on Every High-Yield Topic — Calculations and Theory</h1>
+<p class="lead">15 questions, 22.5 points. The style changes year to year. You must master both — here is exactly what to study.</p><p class="meta">By Yousaf Smaid &middot; 14 min read</p>
+</div></section>
+<section class="sec"><div class="wrap agrid">
+<article class="prose"><h2 id="the-core-problem-style-unpredictability">The Core Problem: Style Unpredictability</h2>
+<p>In 2024, stoichiometry dominated — 7 of 15 chemistry questions were calculation-based. In 2025, the paper flipped completely to theory — bonding, redox, acids/bases, biological molecules. You cannot predict which style 2026 will use. The only solution is genuine competence in both.</p>
+<h2 id="always-high-yield-both-years-every-style">Always High-Yield (Both Years, Every Style)</h2>
+<h3>Acids, Bases & pH</h3>
+<ul>
+<li>pH = −log[H⁺]. pOH = −log[OH⁻]. pH + pOH = 14 at 25°C.</li>
+<li>Strong acids (HCl, HNO₃, H₂SO₄, HBr, HI, HClO₄) fully dissociate. pH = −log[acid].</li>
+<li>Weak acids partially dissociate. Ka = [H⁺][A⁻]/[HA]. Henderson-Hasselbalch: pH = pKa + log([A⁻]/[HA]).</li>
+<li>Neutralisation: acid + base → salt + water. At equivalence point, moles acid = moles base.</li>
+<li>Indicators change colour at their pKa. Litmus (pKa ~7), phenolphthalein (pKa ~9.3), methyl orange (pKa ~3.5).</li>
+<li>Buffer solutions: resist pH change when small amounts of acid or base are added. Consist of weak acid + its conjugate base (or weak base + conjugate acid).</li>
+</ul>
+<h3>Redox Reactions</h3>
+<ul>
+<li>OIL RIG — Oxidation Is Loss (of electrons), Reduction Is Gain.</li>
+<li>Oxidation state rules: O = −2 (except peroxides: −1, OF₂: +2). H = +1 (except metal hydrides: −1). Sum in compound = 0. Sum in polyatomic ion = ion charge.</li>
+<li>Balancing in acidic solution: balance atoms, balance O with H₂O, balance H with H⁺, balance charge with e⁻, multiply half-reactions to equalise electrons, add.</li>
+<li>Balancing in basic solution: same as acidic, then add OH⁻ to both sides to neutralise H⁺.</li>
+<li>Electrochemical cells: anode = oxidation (negative terminal in galvanic cell), cathode = reduction. Standard electrode potential E°. E°cell = E°cathode − E°anode. Positive E°cell = spontaneous reaction.</li>
+</ul>
+<h3>Gas Laws</h3>
+<ul>
+<li>Boyle's: P₁V₁ = P₂V₂ (constant T, n)</li>
+<li>Charles's: V₁/T₁ = V₂/T₂ (constant P, n). Temperature must be in Kelvin: K = °C + 273.15</li>
+<li>Gay-Lussac's: P₁/T₁ = P₂/T₂ (constant V, n)</li>
+<li>Combined: P₁V₁/T₁ = P₂V₂/T₂</li>
+<li>Ideal Gas: PV = nRT. R = 8.314 J/(mol·K) or 0.0821 L·atm/(mol·K). STP (0°C, 1 atm): 1 mole = 22.4 L.</li>
+<li>Dalton's Law of Partial Pressures: Ptotal = P₁ + P₂ + P₃...</li>
+</ul>
+<h3>Chemical Equilibrium</h3>
+<ul>
+<li>Le Chatelier's Principle: system at equilibrium shifts to counteract any applied stress.</li>
+<li>Adding reactant → shifts forward. Removing reactant → shifts backward. Same for products (opposite direction).</li>
+<li>Increasing temperature → favours endothermic direction. Decreasing → exothermic direction.</li>
+<li>Increasing pressure → favours side with fewer moles of gas.</li>
+<li>Kc = [products]^n / [reactants]^m (stoichiometric coefficients as exponents). Kp = Kc(RT)^Δn where Δn = moles gas products − moles gas reactants.</li>
+<li>Catalysts increase rate of both forward and reverse reactions equally — do not shift equilibrium.</li>
+</ul>
+<h2 id="calculation-heavy-style-2024-pattern">Calculation-Heavy Style (2024 Pattern)</h2>
+<ul>
+<li><strong>Mole calculations:</strong> moles = mass / molar mass. Molar mass = sum of atomic masses (g/mol). Avogadro: 6.022 × 10²³ entities/mol.</li>
+<li><strong>Stoichiometry:</strong> balance equation → identify mole ratio → convert mass to moles → use ratio → convert to required unit. Always identify limiting reagent: divide moles of each reactant by its stoichiometric coefficient — smallest value is limiting.</li>
+<li><strong>Concentration:</strong> Molarity (M) = mol/L. Dilution: C₁V₁ = C₂V₂. Molality = mol/kg solvent.</li>
+<li><strong>Percentage yield:</strong> % yield = (actual yield / theoretical yield) × 100.</li>
+<li><strong>Empirical formula from % composition:</strong> divide % by atomic mass → divide all by smallest → multiply to get whole numbers.</li>
+</ul>
+<h2 id="theory-heavy-style-2025-pattern">Theory-Heavy Style (2025 Pattern)</h2>
+<ul>
+<li><strong>Atomic orbitals:</strong> s (spherical, 2e), p (dumbbell, 6e), d (10e), f (14e). Aufbau principle (fill lowest energy first), Hund's rule (half-fill before pairing), Pauli exclusion (no two electrons same 4 quantum numbers). Exceptions: Cr ([Ar]3d⁵4s¹), Cu ([Ar]3d¹⁰4s¹).</li>
+<li><strong>Periodic trends:</strong> Atomic radius decreases left→right (more protons), increases top→bottom. Ionisation energy and electronegativity opposite. Most electronegative: F (3.98).</li>
+<li><strong>Chemical bonding:</strong> Ionic (metal + non-metal, ΔEN > 1.7). Polar covalent (0.4 < ΔEN < 1.7). Nonpolar covalent (ΔEN < 0.4). Metallic (electron sea). Hydrogen bonds: X−H···Y where X, Y = N, O, or F. Strongest intermolecular force — responsible for water's high boiling point, surface tension, and density anomaly.</li>
+<li><strong>Molecular geometry (VSEPR):</strong> Count electron pairs around central atom. Linear (2, 180°), trigonal planar (3, 120°), tetrahedral (4, 109.5°), trigonal pyramidal (3 bonds + 1 lone pair, ~107°, e.g. NH₃), bent (2 bonds + 2 lone pairs, ~104.5°, e.g. H₂O).</li>
+<li><strong>Organic chemistry:</strong> Functional groups — alkene (C=C), alkyne (C≡C), alcohol (−OH), aldehyde (−CHO), ketone (C=O in chain), carboxylic acid (−COOH), amine (−NH₂), ester (−COO−), amide (−CONH−). IUPAC naming: longest chain = parent name, substituents as prefixes with locants.</li>
+</ul>
+<div class="tip">✅ <strong>Strategy:</strong> Make one formula sheet covering every chemistry equation and memorise it in the first 2 weeks. Practice applying each formula until recall is automatic. Formula recall under exam pressure is slower than true memory — eliminate that bottleneck early.</div>
+<p class="disc">Rules, deadlines and cut-offs change every year. Always confirm details with official sources such as Universitaly, your university and the Italian embassy before you act.</p>
+</article>
+<aside class="aside">
+<div class="acard"><h2>On this page</h2><ul class="toc"><li><a href="#the-core-problem-style-unpredictability">The Core Problem: Style Unpredictability</a></li><li><a href="#always-high-yield-both-years-every-style">Always High-Yield (Both Years, Every Style)</a></li><li><a href="#calculation-heavy-style-2024-pattern">Calculation-Heavy Style (2024 Pattern)</a></li><li><a href="#theory-heavy-style-2025-pattern">Theory-Heavy Style (2025 Pattern)</a></li></ul></div>
+<div class="acard dark"><h2>Where are your marks going?</h2><p>Take the free 25-question diagnostic. Instant report, no sign-up.</p><a class="btn" href="../../#diagnostic">Take the free diagnostic</a></div>
+<div class="acard"><h2>Questions?</h2><p>Message Yousaf on WhatsApp about programs, books or your plan.</p><a class="btn ghost sm" href="https://wa.me/message/SCJN34K5T4C3E1">Ask on WhatsApp</a></div>
+</aside>
+</div>
+<div class="wrap rel"><h2>Keep reading</h2><div class="bgrid"><a class="bc rv" href="../../blog/imat-cut-offs-2025/" data-cat="exam"><span class="bk">Exam<i>10 min read</i></span><h3>Official 2025 Cut-offs for Every University — EU & Non-EU</h3><p>The most critical data before you choose a target university. Official 2023–2025 figures for all universities, exactly why they shifted, and what score to aim for in 2026 based on your target city and student status.</p><span class="go">Read the guide &rarr;</span></a><a class="bc rv" href="../../blog/imat-biology/" data-cat="exam"><span class="bk">Exam<i>16 min read</i></span><h3>IMAT Biology: Full Topic Breakdown, Deep Study Notes & 2026 Priority Order</h3><p>Cellular respiration was 30% of 2025 biology. Full topic-by-topic breakdown across 2023–2025, deep study notes on respiration, genetics, organelles, enzymes, and membranes, and the smart priority order for 2026.</p><span class="go">Read the guide &rarr;</span></a><a class="bc rv" href="../../blog/imat-physics-maths/" data-cat="exam"><span class="bk">Exam<i>11 min read</i></span><h3>IMAT Physics & Maths: All 13 Questions Covered — Notes, Formulas & Priority Order</h3><p>13 questions, 19.5 points. Deep notes on electricity (always tested), kinematics, Newton's laws, thermodynamics, algebra, logarithms, probability, and geometry — with every formula you need to know.</p><span class="go">Read the guide &rarr;</span></a></div><div class="cta2 rv"><div><h2>Find out where your marks are going</h2><p>Take the free 25-question diagnostic and get a report with your weak topics and universities to think about.</p></div><div class="btns"><a class="btn" href="../../#diagnostic">Take the free diagnostic</a><a class="btn ghost" href="../../#programs">See the programs</a></div></div></div>
+</section>
+</main>
+<style>
+footer{background:#081429;color:#a9b8d6;padding:56px 0 34px;font-size:.95rem}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+footer h4{color:#fff;font:700 .95rem var(--hd);margin:0 0 12px}footer ul{list-style:none;padding:0;margin:0}footer li{margin:6px 0}
+footer a{color:#c8d6f7;text-decoration:none}footer a:hover{color:#fff;text-decoration:underline}
+.fbrand{display:flex;align-items:center;gap:10px;color:#fff;font:800 1.15rem var(--hd);margin-bottom:12px}.fbrand img{width:44px;height:44px;border-radius:50%}
+.fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid #ffffff1a;margin-top:36px;padding-top:20px;font-size:.88rem}
+footer .linkbtn{color:#c8d6f7}
+footer :focus-visible{outline-color:#fff}
+@media (max-width:819px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
+</style>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><div class="fbrand"><img src="../../assets/img/logo.png" alt="" width="44" height="44" loading="lazy">IMAT Sensei</div><p>Structured IMAT preparation for students applying to English-taught medical schools in Italy.</p></div>
+      <div><h4>Prepare</h4><ul><li><a href="../../#diagnostic">Free diagnostic</a></li><li><a href="../../mock-bank/">Mock bank</a></li><li><a href="../../#programs">Programs</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="../../blog/">Guides</a></li><li><a href="../../#calculator">University calculator</a></li><li><a href="../../#faq">FAQ</a></li><li><a href="../../#method">How it works</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="https://wa.me/message/SCJN34K5T4C3E1">WhatsApp</a></li><li><a href="mailto:imatsensei1@gmail.com">imatsensei1@gmail.com</a></li><li><a href="https://youtube.com/@yousafsmaid">YouTube: 50+ free videos</a></li><li><a href="../../mock-bank/">Student login</a></li></ul></div>
+    </div>
+    <div class="fbot"><span>&copy; <span id="yr">2026</span> IMAT Sensei</span><span>Independent exam preparation, not affiliated with MUR or CINECA.</span></div>
+  </div>
+</footer>
+<script>{var m=document.querySelector('.menu'),n=document.getElementById('nav'),h=document.getElementById('top');m.addEventListener('click',function(){var o=n.classList.toggle('open');m.setAttribute('aria-expanded',o);h.classList.add('solid')});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){n.classList.remove('open');m.setAttribute('aria-expanded','false');m.focus()}});
+function s(){h.classList.toggle('solid',scrollY>40||n.classList.contains('open'))}addEventListener('scroll',s,{passive:true});s();document.getElementById('yr').textContent=new Date().getFullYear();
+var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12}):null;
+[].forEach.call(document.querySelectorAll('.rv'),function(el){io?io.observe(el):el.classList.add('in')})}</script>
+</body>
+</html>

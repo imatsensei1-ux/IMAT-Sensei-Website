@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /mock-bank/
+
+Sitemap: https://imatsensei.com/sitemap.xml
