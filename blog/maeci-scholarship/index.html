@@ -41,6 +41,14 @@ section{position:relative}.sec{padding:96px 0}.alt{background:var(--paper)}
 .slot{position:relative;flex:none}
 .rm .slot:not(.hs){display:none}.rm .dxbox{grid-template-columns:1fr}
 body.no-bear .slot{display:none}
+.lf h3{margin:0 0 6px;font-size:1.25rem}.lf-intro{color:var(--mute);margin:0 0 16px}
+.lf-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}.lf-grid label{grid-column:span 1;font-weight:700;font-size:.88rem;margin-top:8px}.lf-grid label small{font-weight:500;color:var(--mute)}
+.lf-grid{grid-auto-flow:dense}.lf-grid label,.lf-grid input,.lf-grid select{grid-column:auto}
+.lf-grid{display:flex;flex-wrap:wrap}.lf-grid label{flex:1 1 100%}.lf-grid input,.lf-grid select{flex:1 1 100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 1rem var(--bd);padding:0 14px}
+.lf-grid input:focus,.lf-grid select:focus{border-color:var(--link);outline:none;box-shadow:0 0 0 3px #2457f533}
+.lf-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.lf-ok{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;color:var(--mute);margin:16px 0 6px}.lf-ok input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--blue)}
+.lf-err{color:var(--bad);font-weight:600;min-height:1.2em;margin:4px 0 10px}.lf .btn{width:100%}.lf-note{font-size:.82rem;color:var(--mute);text-align:center;margin:10px 0 0}
 @media (max-width:819px){.slot:not([data-m]){display:none}.sec{padding:64px 0}.head{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
 </style>
@@ -118,10 +126,11 @@ nav.open{display:flex}nav a{padding:10px 0}nav .btn{margin-top:8px}}
     <a class="brand" href="#main" aria-label="IMAT Sensei home"><img src="../../assets/img/logo.png" alt="" width="42" height="42">IMAT Sensei</a>
     <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Main">
-      <a href="../../#platform">Platform</a>
+      <a href="../../roadmap/">Free roadmap</a>
       <a href="../../#programs">Programs</a>
+      <a href="../../books/">Books</a>
+      <a href="../../results/">Results</a>
       <a href="../../blog/">Guides</a>
-      <a href="../../#faq">FAQ</a>
       <a href="../../mock-bank/">Student login</a>
       <a class="btn sm" href="../../#diagnostic">Free diagnostic</a>
     </nav>
@@ -188,7 +197,7 @@ footer :focus-visible{outline-color:#fff}
   <div class="wrap">
     <div class="fgrid">
       <div><div class="fbrand"><img src="../../assets/img/logo.png" alt="" width="44" height="44" loading="lazy">IMAT Sensei</div><p>Structured IMAT preparation for students applying to English-taught medical schools in Italy.</p></div>
-      <div><h4>Prepare</h4><ul><li><a href="../../#diagnostic">Free diagnostic</a></li><li><a href="../../mock-bank/">Mock bank</a></li><li><a href="../../#programs">Programs</a></li></ul></div>
+      <div><h4>Prepare</h4><ul><li><a href="../../#diagnostic">Free diagnostic</a></li><li><a href="../../roadmap/">Free roadmap</a></li><li><a href="../../books/">Books</a></li><li><a href="../../#programs">Programs</a></li><li><a href="../../results/">Results</a></li></ul></div>
       <div><h4>Learn</h4><ul><li><a href="../../blog/">Guides</a></li><li><a href="../../#calculator">University calculator</a></li><li><a href="../../#faq">FAQ</a></li><li><a href="../../#method">How it works</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="https://wa.me/message/SCJN34K5T4C3E1">WhatsApp</a></li><li><a href="mailto:imatsensei1@gmail.com">imatsensei1@gmail.com</a></li><li><a href="https://youtube.com/@yousafsmaid">YouTube: 50+ free videos</a></li><li><a href="../../mock-bank/">Student login</a></li></ul></div>
     </div>
