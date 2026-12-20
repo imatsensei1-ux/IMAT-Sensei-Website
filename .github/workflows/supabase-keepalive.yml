@@ -1,0 +1,45 @@
+# Keeps the free Supabase project (mock bank logins) from pausing.
+# Supabase pauses free projects after 7 days with no activity, so this
+# makes one tiny read twice a week. The key below is the public
+# "publishable" key that the mock bank already uses in the browser.
+name: Keep Supabase awake
+
+on:
+  schedule:
+    - cron: "17 6 * * 1,4"   # Mondays and Thursdays, 06:17 UTC
+  workflow_dispatch:          # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping the database
+        env:
+          URL: https://qslsmkwjtwvjjaeclahy.supabase.co
+          KEY: sb_publishable_OVo46Bfj1_WYxkGcQz0ALA_-WpL5PIC
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" "$URL/rest/v1/profiles?select=id&limit=1" -H "apikey: $KEY")
+          echo "Supabase answered: $code"
+          test "$code" = "200"
+
+      # GitHub switches off scheduled jobs in repos with no commits for 60 days.
+      # Once a month, if nothing else was committed, record a tiny heartbeat so the job keeps running.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Monthly heartbeat (only if the repo has been quiet)
+        run: |
+          last=$(git log -1 --format=%ct)
+          if [ $(( $(date +%s) - last )) -gt $(( 45*24*3600 )) ]; then
+            date -u +%F > .github/keepalive.txt
+            git config user.name "IMAT Sensei bot"
+            git config user.email "imatsensei1@gmail.com"
+            git add .github/keepalive.txt
+            git commit -m "Keep-alive heartbeat"
+            git push
+          else
+            echo "Repo active recently, no heartbeat needed."
+          fi
