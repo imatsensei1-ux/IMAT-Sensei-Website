@@ -1,4 +1,5 @@
 User-agent: *
 Disallow: /mock-bank/
+Disallow: /assets/books/
 
 Sitemap: https://imatsensei.com/sitemap.xml
