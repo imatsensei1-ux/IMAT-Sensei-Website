@@ -13,15 +13,16 @@
       .then(function (r) { if (!r.ok) throw new Error('save ' + r.status); });
   }
 
-  /* mount(el, {source, title, intro, cta, askType, details(), onDone(contact)}) */
+  /* mount(el, {source, title, intro, cta, askType, needEmail, emailHint, details(), onDone(contact)}) */
   function mount(el, o) {
     var p = recall() || {}, id = 'lf' + Math.random().toString(36).slice(2, 7);
+    var W = '<label for="' + id + 'w">WhatsApp number <small>(' + (o.needEmail ? 'optional, with country code' : 'with country code') + ')</small></label><input id="' + id + 'w" name="whatsapp" type="tel" autocomplete="tel" placeholder="+92 300 1234567" maxlength="20" value="' + esc(p.whatsapp || '') + '">';
+    var E = '<label for="' + id + 'e">Email <small>(' + (o.needEmail ? (o.emailHint || 'needed') : 'or use email instead') + ')</small></label><input id="' + id + 'e" name="email" type="email" autocomplete="email" maxlength="120" value="' + esc(p.email || '') + '">';
     el.innerHTML = '<form class="lf" novalidate>' +
       (o.title ? '<h3>' + o.title + '</h3>' : '') + (o.intro ? '<p class="lf-intro">' + o.intro + '</p>' : '') +
       '<div class="lf-grid">' +
       '<label for="' + id + 'n">Your first name</label><input id="' + id + 'n" name="name" autocomplete="given-name" maxlength="80" value="' + esc(p.name || '') + '" required>' +
-      '<label for="' + id + 'w">WhatsApp number <small>(with country code)</small></label><input id="' + id + 'w" name="whatsapp" type="tel" autocomplete="tel" placeholder="+92 300 1234567" maxlength="20" value="' + esc(p.whatsapp || '') + '">' +
-      '<label for="' + id + 'e">Email <small>(or use email instead)</small></label><input id="' + id + 'e" name="email" type="email" autocomplete="email" maxlength="120" value="' + esc(p.email || '') + '">' +
+      (o.needEmail ? E + W : W + E) +
       (o.askType === false ? '' :
         '<label for="' + id + 't">Are you an EU or non-EU applicant?</label><select id="' + id + 't" name="applicant_type"><option value="non_eu">Non-EU</option><option value="eu">EU</option><option value="unsure">Not sure yet</option></select>') +
       '<label for="' + id + 'c">Country you live in</label><select id="' + id + 'c" name="country"><option value="">Choose</option>' +
@@ -39,9 +40,12 @@
       e.preventDefault(); err.textContent = '';
       var name = f.name.value.trim(), wa = f.whatsapp.value.trim(), em = f.email.value.trim();
       if (!name) return fail('Please enter your first name.', f.name);
+      if (o.needEmail && !em) return fail('Please add your email address. The book is sent there.', f.email);
       if (!wa && !em) return fail('Please add a WhatsApp number or an email.', f.whatsapp);
       if (wa && !/^\+?[0-9 ()-]{7,20}$/.test(wa)) return fail('Please check the WhatsApp number, for example +92 300 1234567.', f.whatsapp);
       if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return fail('Please check the email address.', f.email);
+      var fix = em && em.replace(/@(gmial|gmai|gamil|gnail|gmal|gmil|gmaill)\.com$/i, '@gmail.com').replace(/@gmail\.(con|cm|co|comm|cim|om)$/i, '@gmail.com').replace(/@(hotmial|hotmal)\.com$/i, '@hotmail.com').replace(/\.con$/i, '.com');
+      if (em && fix !== em) { f.email.value = fix; return fail('We corrected your email to ' + fix + '. Please check it and press the button again.', f.email); }
       if (!f.consent.checked) return fail('Please tick the box so we can contact you.', f.consent);
       var row = { source: o.source, name: name, whatsapp: wa || null, email: em || null, applicant_type: f.applicant_type ? f.applicant_type.value : (o.applicant || null),
         country: f.country.value || null, consent: true, page: location.pathname.slice(0, 200), details: o.details ? o.details() : {} };

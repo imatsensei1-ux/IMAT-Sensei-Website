@@ -186,13 +186,13 @@ nav.open{display:flex}nav a{padding:10px 0}nav .btn{margin-top:8px}}
 <section class="sec"><div class="wrap">
 <div class="cta2 rv"><div><h2>Want the books with lectures, mocks and support?</h2><p>Every program includes all 5 books, plus recorded lectures, the 2,000+ question mock bank and 12 full mocks.</p></div><div class="btns"><a class="btn" href="../#programs">See the programs</a><a class="btn ghost" href="../diagnostic/">Take the free diagnostic</a></div></div>
 </div></section>
-<script src="../assets/leads.js"></script>
+<script src="../assets/leads.js?v=2"></script>
 <script>{
 /* The free book opens on 1 January 2027, 00:00 in Pakistan. The same date is in the lead-email and lead-followup functions. */
 var BK=document.getElementById('bklead'),bkOpen=function(){return Date.now()>=Date.UTC(2026,11,31,19)},
 PL='<a href="https://www.youtube.com/playlist?list=PLc6aziRCDb4Jfz-QSu5lMal3M6HCZUPn_" target="_blank" rel="noopener">19 free Biology lectures</a>',DX='<a href="../diagnostic/">free diagnostic</a>';
 if(bkOpen()){document.getElementById('bktag').textContent='Free download';document.getElementById('bktext').textContent='The complete 2027 edition as a PDF. Leave your details and download it straight away.'}
-ISLead.mount(BK,{source:'free_book',title:bkOpen()?'Get your copy':'Reserve your copy',intro:bkOpen()?'':'The book comes by email, so please add your email address.',cta:bkOpen()?'Get the free book':'Reserve my free book',details:function(){return{book:'biology',edition:'2027'}},onDone:function(c){BK.classList.add('dl');
+ISLead.mount(BK,{source:'free_book',title:bkOpen()?'Get your copy':'Reserve your copy',needEmail:true,emailHint:'the book is sent here',cta:bkOpen()?'Get the free book':'Reserve my free book',details:function(){return{book:'biology',edition:'2027'}},onDone:function(c){BK.classList.add('dl');
 BK.innerHTML=bkOpen()?'<h3 tabindex="-1">Your book is ready</h3><p>Thank you. Press the button to download it to your phone or computer.</p><a class="btn" href="../assets/books/IMAT-Biology-2027-Yousaf-Smaid.pdf" download>Download the PDF (157 pages, 10 MB)</a><p>Then watch the '+PL+' and take the '+DX+'.</p>'
 :'<h3 tabindex="-1">Your copy is reserved</h3><p>'+(c&&c.email?'The book will be in your inbox on 1 January.':'You left no email address, so please come back to this page on 1 January to download the book.')+'</p><p>Until then, watch the '+PL+' or take the '+DX+'.</p>';BK.querySelector('h3').focus()}})}</script>
 </main>
