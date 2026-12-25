@@ -24,7 +24,7 @@ const keep = r => { S = { at: r.access_token, rt: r.refresh_token, exp: Date.now
 async function call(path, body, method = 'POST', token = S?.at) {
   let r;
   try {
-    r = await fetch(URL_ + path, { method, headers: { apikey: KEY, 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) }, body: body === undefined ? undefined : JSON.stringify(body) });
+    r = await fetch(URL_ + path, { method, keepalive: path.endsWith('mb_sales'), headers: { apikey: KEY, 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) }, body: body === undefined ? undefined : JSON.stringify(body) });
   } catch { throw Object.assign(new Error('offline'), { code: 'offline' }); }
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw Object.assign(new Error(j.message || j.msg || j.error_description || 'error'), { code: j.error_code || j.message || j.msg || 'error', status: r.status });
@@ -54,6 +54,7 @@ export const device = () => { let d = store.get('device'); if (!d) { d = (crypto
 export const label = () => { const u = navigator.userAgent, o = /iPhone|iPad/.exec(u)?.[0] || (/Android/.test(u) ? 'Android phone' : /Windows/.test(u) ? 'Windows computer' : /Mac/.test(u) ? 'Mac' : 'Computer'); return `${o}, ${/Edg/.test(u) ? 'Edge' : /Chrome|CriOS/.test(u) ? 'Chrome' : /Firefox/.test(u) ? 'Firefox' : 'Safari'}`; };
 export const mb = async (a, p = {}) => { await fresh(); return call('/rest/v1/rpc/mb', { a, d: device(), p }); };
 export const admin = async (a, p = {}) => { await fresh(); return call('/rest/v1/rpc/mb_admin', { a, p }); };
+export const sales = async (a, p = {}) => { await fresh(); return call('/rest/v1/rpc/mb_sales', { a, p }); };
 
 export const figure = q => q.f ? `<img class="fig" alt="${esc(q.fa || 'Diagram for this question')}" src="data:image/svg+xml,${encodeURIComponent(q.f)}">` : '';
 export const say = (t, bad) => { let e = $('#say'); if (!e) { document.body.insertAdjacentHTML('beforeend', '<div id="say" role="status"></div>'); e = $('#say'); } e.textContent = t; e.className = bad ? 'on bad' : 'on'; clearTimeout(say.t); say.t = setTimeout(() => e.className = '', 3600); };

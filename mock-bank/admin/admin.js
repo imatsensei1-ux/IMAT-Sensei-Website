@@ -1,8 +1,9 @@
-import { $, $$, esc, num, plural, day, ago, mins, store, auth, admin as send, say, sheet, bars, resetPages, peek } from '../core.js?v=31d14ab76d';
+import { $, $$, esc, num, plural, day, ago, mins, store, auth, admin as send, say, sheet, bars, resetPages, peek, sales } from '../core.js?v=ac74af733d';
+import salesPage from './sales.js?v=ac74af733d';
 let seq = 0;
 const admin = async (...a) => { const s = seq, r = await send(...a); if (s !== seq) throw { stale: true }; return r; }; /* a page left behind never draws over the new one */
 const root = $('#root'), IMG = '../../assets/img/', L = 'ABCDE';
-const PAGES = { overview: ['Overview', 'M4 13h6V4H4zM14 20h6V4h-6zM4 20h6v-3H4z'], students: ['Students', 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M16 3.5a4 4 0 0 1 0 7M22 21v-2a5 5 0 0 0-4-4.9'], reports: ['Reports', 'M5 21V4M5 4h13l-3 4.5L18 13H5'], questions: ['Questions', 'M4 5h16v11H9l-5 4zM9.5 9h5M9.5 12h3'], mocks: ['Mocks', 'M12 21a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17zM12 8v5l3 2'], news: ['Messages', 'M4 10v4l11 5V5zM18 9a4 4 0 0 1 0 6'], history: ['History', 'M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4M12 8v4l3 2'], backups: ['Backups', 'M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3'] };
+const PAGES = { overview: ['Overview', 'M4 13h6V4H4zM14 20h6V4h-6zM4 20h6v-3H4z'], sales: ['Sales', 'M3 17l6-6 4 4 8-8M15 7h6v6'], students: ['Students', 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M16 3.5a4 4 0 0 1 0 7M22 21v-2a5 5 0 0 0-4-4.9'], reports: ['Reports', 'M5 21V4M5 4h13l-3 4.5L18 13H5'], questions: ['Questions', 'M4 5h16v11H9l-5 4zM9.5 9h5M9.5 12h3'], mocks: ['Mocks', 'M12 21a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17zM12 8v5l3 2'], news: ['Messages', 'M4 10v4l11 5V5zM18 9a4 4 0 0 1 0 6'], history: ['History', 'M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4M12 8v4l3 2'], backups: ['Backups', 'M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3'] };
 const STATE = { active: 'Active', none: 'Waiting', paused: 'Paused', ended: 'Ended', locked: 'Locked' }, PROG = { complete: 'Complete', elite: 'Elite', private: 'Private', mock: 'Mock bank only' }, LEVEL = { easy: 'Easy', exam: 'Exam level', hard: 'Hard' }, KIND = { answer: 'Marked answer is wrong', unclear: 'Unclear', typo: 'Spelling or symbols', picture: 'Picture problem', other: 'Other' };
 const ERR = { offline: 'No internet connection.', five_options: 'Fill in five different options.', in_mock: 'This question is part of a mock. Edit it instead of hiding it.', own_account: 'You can’t change your own access here.', missing: 'Not found. Refresh the page.', too_many: 'You made five copies today. That’s enough for one day.' };
 const oops = e => { if (e.stale) return; if (/^(signed_out|not_staff|second_step)$/.test(e.code)) return boot(); say(ERR[e.code] || 'That didn’t work. Try again.', true); };
@@ -41,10 +42,10 @@ async function boot(note = '') {
     if (e.code === 'not_staff') { gate('<div class="msg"><h1>This account isn’t an admin</h1><p class="mute">Log in with the owner’s account.</p><button class="btn" id="so">Use another account</button></div>'); $('#so').onclick = async () => { await auth.signOut(); login(); }; return; }
     gate('<div class="msg"><p>No connection to the server.</p><button class="btn" id="rt">Try again</button></div>'); $('#rt').onclick = () => boot(note); return;
   }
-  root.innerHTML = `<div id="app"><nav class="side" aria-label="Admin"><a class="brand" href="#overview"><img src="${IMG}logo.png" alt="">Admin</a>${Object.entries(PAGES).map(([k, [n, d]]) => `<a class="nav" href="#${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>${n}${k === 'reports' ? '<span class="badge" id="rb" hidden></span>' : ''}</a>`).join('')}<a class="nav" href="../" style="margin-top:auto">Student view</a><button class="me" id="so"><span>Log out</span></button></nav><main id="m"></main></div>`;
-  $('#so').onclick = async () => { await auth.signOut(); login(); }; route();
+  root.innerHTML = `<div id="app"><nav class="side" aria-label="Admin"><a class="brand" href="#overview"><img src="${IMG}logo.png" alt="">Admin</a>${Object.entries(PAGES).map(([k, [n, d]]) => `<a class="nav" href="#${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>${n}${k === 'reports' || k === 'sales' ? `<span class="badge" id="${k === 'sales' ? 'sb' : 'rb'}" hidden></span>` : ''}</a>`).join('')}<a class="nav" href="../" style="margin-top:auto">Student view</a><button class="me" id="so"><span>Log out</span></button></nav><main id="m"></main></div>`;
+  $('#so').onclick = async () => { await auth.signOut(); login(); }; route(); sales('count').then(x => badge(x.due, '#sb')).catch(() => {});
 }
-const badge = n => { const b = $('#rb'); if (b) { b.hidden = !n; b.textContent = n; } };
+const badge = (n, id = '#rb') => { const b = $(id); if (b) { b.hidden = !n; b.textContent = n; } };
 async function route() {
   const k = PAGES[location.hash.slice(1)] ? location.hash.slice(1) : 'overview', m = $('#m'); if (!m) return; $$('.side a.nav').forEach(a => a.getAttribute('href') === '#' + k ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   seq++; m.innerHTML = '<div class="load">Loading…</div>'; try { await V[k](m); scrollTo(0, 0); } catch (e) { if (e.stale) return; m.innerHTML = '<div class="empty">This page didn’t load. Refresh to try again.</div>'; oops(e); }
@@ -54,6 +55,7 @@ const list = (a, f, e) => (a || []).length ? a.map(f).join('') : `<p class="mute
 const pager = (el, load, row, get, empty) => { let off = 0; const go = async more => { const x = await load(more ? off : 0), it = get(x) || []; if (!more) { el.innerHTML = ''; off = 0; } off += it.length; $('.mo', el)?.remove(); it.forEach(i => { el.insertAdjacentHTML('beforeend', row(i)); el.lastElementChild._ = i; }); if (!off) el.innerHTML = `<p class="mute">${empty}</p>`; if (off < x.total) { el.insertAdjacentHTML('beforeend', '<p class="mo" style="padding-top:14px"><button class="btn o">Show more</button></p>'); $('.mo button', el).onclick = b => busy(b.target, () => go(true)); } return x; }; return go; };
 
 const V = {
+  sales: m => salesPage(m, { busy, oops, badge: n => badge(n, '#sb') }),
   async overview(m) {
     const x = await admin('overview'); badge(x.reports);
     m.innerHTML = `<h1>Overview</h1><p class="lead">${plural(x.today, 'student')} practised today, ${num(x.week)} in the last 7 days.</p>
