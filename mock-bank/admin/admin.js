@@ -1,5 +1,5 @@
-import { $, $$, esc, num, plural, day, ago, mins, store, auth, admin as send, say, sheet, bars, resetPages, peek, sales } from '../core.js?v=ac74af733d';
-import salesPage from './sales.js?v=ac74af733d';
+import { $, $$, esc, num, plural, day, ago, mins, store, auth, admin as send, say, sheet, bars, resetPages, peek, sales } from '../core.js?v=4d33410af2';
+import salesPage from './sales.js?v=4d33410af2';
 let seq = 0;
 const admin = async (...a) => { const s = seq, r = await send(...a); if (s !== seq) throw { stale: true }; return r; }; /* a page left behind never draws over the new one */
 const root = $('#root'), IMG = '../../assets/img/', L = 'ABCDE';
