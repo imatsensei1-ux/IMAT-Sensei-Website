@@ -16,7 +16,7 @@
   /* mount(el, {source, title, intro, cta, askType, needEmail, emailHint, details(), onDone(contact)}) */
   function mount(el, o) {
     var p = recall() || {}, id = 'lf' + Math.random().toString(36).slice(2, 7);
-    var W = '<label for="' + id + 'w">WhatsApp number <small>(' + (o.needEmail ? 'optional, with country code' : 'with country code') + ')</small></label><input id="' + id + 'w" name="whatsapp" type="tel" autocomplete="tel" placeholder="+92 300 1234567" maxlength="20" value="' + esc(p.whatsapp || '') + '">';
+    var W = '<label for="' + id + 'w">WhatsApp number <small>(' + 'with country code' + ')</small></label><input id="' + id + 'w" name="whatsapp" type="tel" autocomplete="tel" placeholder="+92 300 1234567" maxlength="20" value="' + esc(p.whatsapp || '') + '">';
     var E = '<label for="' + id + 'e">Email <small>(' + (o.needEmail ? (o.emailHint || 'needed') : 'or use email instead') + ')</small></label><input id="' + id + 'e" name="email" type="email" autocomplete="email" maxlength="120" value="' + esc(p.email || '') + '">';
     el.innerHTML = '<form class="lf" novalidate>' +
       (o.title ? '<h3>' + o.title + '</h3>' : '') + (o.intro ? '<p class="lf-intro">' + o.intro + '</p>' : '') +
