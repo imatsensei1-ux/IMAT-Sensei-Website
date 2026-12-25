@@ -165,7 +165,7 @@ nav.open{display:flex}nav a{padding:10px 0}nav .btn{margin-top:8px}}
   <p class="src" style="text-align:center;margin:10px 0 0">Free. Takes under a minute.</p>
 </form>
 <div id="rmout" class="rmo" hidden></div>
-</div></section><script src="../assets/leads.js"></script>
+</div></section><script src="../assets/leads.js?v=4"></script>
 <script>{
 var B='../',WA='https://wa.me/message/SCJN34K5T4C3E1';
 var SUBJ=[['bio','Biology',23],['chem','Chemistry',15],['phys','Physics and maths',13],['logic','Logic and general knowledge',9]];
@@ -206,7 +206,7 @@ function render(p,full){
   if(!full){
     h='<div class="teaser rv in"><span class="tag">Your roadmap is ready</span><h2 style="margin-top:12px">'+p.weeks+' weeks, about '+p.total+' study hours, 4 phases</h2><p class="lead" style="margin:0 auto">Tell us where to send a copy and your full plan opens right here.</p></div><div class="gate" id="rmlead"></div>';
     out.innerHTML=h;out.hidden=false;out.scrollIntoView({block:'start'});
-    ISLead.mount(document.getElementById('rmlead'),{source:'roadmap',applicant:p.ap,askType:false,cta:'Show my full roadmap',details:function(){return{months:p.mo,hours_per_week:p.hr,level:p.lv,weakest:p.wk,applicant:p.ap,weeks:p.weeks,hours_total:p.total,link:rlink(p)}},onDone:function(){try{sessionStorage.setItem('isRmLead','1')}catch(e){}render(p,true)}});
+    ISLead.mount(document.getElementById('rmlead'),{source:'roadmap',emailHint:'your roadmap is sent here',applicant:p.ap,askType:false,cta:'Show my full roadmap',details:function(){return{months:p.mo,hours_per_week:p.hr,level:p.lv,weakest:p.wk,applicant:p.ap,weeks:p.weeks,hours_total:p.total,link:rlink(p)}},onDone:function(){try{sessionStorage.setItem('isRmLead','1')}catch(e){}render(p,true)}});
     return;
   }
   h+='<div class="rsum"><div><b>'+p.weeks+'</b><span>weeks until the IMAT</span></div><div><b>'+p.total+'</b><span>study hours available</span></div><div><b>'+p.hr+'</b><span>hours a week</span></div><div><b>'+(p.ap==='eu'?'EU':'Non-EU')+'</b><span>admissions route</span></div></div>';
