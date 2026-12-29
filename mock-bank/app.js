@@ -1,8 +1,9 @@
-import { $, $$, esc, num, plural, day, ago, clock, mins, store, auth, mb, label, figure, say, sheet, theme, line, bars, fill, inDays, resetPages, peek } from './core.js?v=b83e19f4c6';
+import { $, $$, esc, num, plural, day, ago, clock, mins, store, auth, mb, lectures, label, figure, say, sheet, theme, line, bars, fill, inDays, resetPages, peek } from './core.js?v=e2c7a4d915';
 const root = $('#root'), IMG = '../assets/img/', L = 'ABCDE';
-const I = { home: 'M3 11.5 12 4l9 7.5M5.5 10v10h13V10', practice: 'M4 5h11v14H4zM15 8h5v11h-5M7 9h5M7 13h5', mocks: 'M12 21a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17zM12 8v5l3 2M9.5 2h5', mistakes: 'M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM9 9l6 6M15 9l-6 6', progress: 'M4 20V4M4 20h16M8 16l4-5 3 3 5-7' };
+const I = { home: 'M3 11.5 12 4l9 7.5M5.5 10v10h13V10', practice: 'M4 5h11v14H4zM15 8h5v11h-5M7 9h5M7 13h5', mocks: 'M12 21a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17zM12 8v5l3 2M9.5 2h5', mistakes: 'M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM9 9l6 6M15 9l-6 6', progress: 'M4 20V4M4 20h16M8 16l4-5 3 3 5-7', lectures: 'M3 5h18v14H3zM10 9l5 3-5 3z' };
 const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${I[k]}"/></svg>`;
-const PAGES = [['home', 'Home'], ['practice', 'Practice'], ['mocks', 'Mocks'], ['mistakes', 'Mistakes'], ['progress', 'Progress']];
+const ALL = [['home', 'Home'], ['lectures', 'Lectures'], ['practice', 'Practice'], ['mocks', 'Mocks'], ['mistakes', 'Mistakes'], ['progress', 'Progress']];
+let PAGES = ALL; /* set after login: Lectures only for Complete, Elite, Private and staff */
 const ORDER = ['Biology', 'Chemistry', 'Physics', 'Mathematics', 'Logical Reasoning', 'Reading Skills', 'General Knowledge'];
 const WEIGHT = { Biology: 23, Chemistry: 15, Physics: 7, Mathematics: 6, 'Logical Reasoning': 5, 'Reading Skills': 3, 'General Knowledge': 1 };
 const CHAPTERS = ['Chemistry of Life', 'Cell Structure & Organelles', 'Cell Membrane & Transport', 'Enzymes & Biological Reactions', 'Cellular Respiration', 'Photosynthesis', 'Cell Division', 'DNA Replication', 'DNA, RNA & Protein Synthesis', 'Genetics & Inheritance', 'Biotechnology', 'Evolution', 'Viruses & Bacteria', 'Tissues', 'Musculoskeletal System', 'Nervous System', 'Endocrine System', 'Circulation & Gas Exchange', 'Immune System', 'Digestive System', 'Excretory System & Homeostasis', 'Reproductive System',
@@ -39,6 +40,7 @@ async function boot() {
   if (!auth.user) return login();
   try { me = await mb('me', { label: label() }); } catch (e) { if (e.code === 'signed_out') return login(); root.innerHTML = `<div class="load"><div class="empty"><p>${ERR.offline}</p><p><button class="btn" id="rt">Try again</button></p></div></div>`; $('#rt').onclick = boot; return; }
   if (me.state !== 'active') return wall(me.state);
+  PAGES = ALL.filter(p => p[0] !== 'lectures' || me.staff || ['complete', 'elite', 'private'].includes(me.program));
   root.innerHTML = `<div id="app"><div class="topm"><a class="brand" href="#home"><img src="${IMG}logo.png" alt="">IMAT Sensei</a><button data-me>Account</button></div><nav class="side" aria-label="Main"><a class="brand" href="#home"><img src="${IMG}logo.png" alt="">IMAT Sensei</a>${PAGES.map(([k, n]) => `<a class="nav" href="#${k}">${icon(k)}${n}${k === 'mistakes' ? '<span class="badge" id="due" hidden></span>' : ''}</a>`).join('')}<button class="me" data-me><span>${esc(me.name)}</span></button></nav><main id="m"></main></div>`;
   $$('[data-me]').forEach(b => b.onclick = account); route();
 }
@@ -54,9 +56,26 @@ const setDue = n => { const b = $('#due'); if (b) { b.hidden = !n; b.textContent
 async function route() {
   if (!me || me.state !== 'active') return; const k = PAGES.some(p => p[0] === location.hash.slice(1)) ? location.hash.slice(1) : 'home';
   $$('.side a.nav').forEach(a => a.getAttribute('href') === '#' + k ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  const m = $('#m'); if (!m) return; seq++; m.innerHTML = '<div class="load">Loading…</div>'; try { await ({ home: Home, practice: Practice, mocks: Mocks, mistakes: Mistakes, progress: Progress })[k](m); scrollTo(0, 0); } catch (e) { if (e.stale) return; m.innerHTML = `<div class="empty"><p>${esc(ERR[e.code] || 'This page didn’t load.')}</p><p style="margin-top:14px"><button class="btn" id="rt">Try again</button></p></div>`; $('#rt').onclick = route; if (!ERR[e.code]) oops(e); }
+  const m = $('#m'); if (!m) return; seq++; m.innerHTML = '<div class="load">Loading…</div>'; try { await ({ home: Home, lectures: Lectures, practice: Practice, mocks: Mocks, mistakes: Mistakes, progress: Progress })[k](m); scrollTo(0, 0); } catch (e) { if (e.stale) return; m.innerHTML = `<div class="empty"><p>${esc(ERR[e.code] || 'This page didn’t load.')}</p><p style="margin-top:14px"><button class="btn" id="rt">Try again</button></p></div>`; $('#rt').onclick = route; if (!ERR[e.code]) oops(e); }
 }
 addEventListener('hashchange', route);
+
+/* ---------- lectures ---------- */
+let subj = null;
+async function Lectures(m) {
+  const s = seq, r = await lectures(); if (s !== seq) throw { stale: true };
+  if (!r.allowed) { m.innerHTML = '<div class="empty"><h1>Lectures</h1><p>The video lectures are part of Complete, Elite and Private.</p></div>'; return; }
+  const all = r.items || [], names = ORDER.filter(x => all.some(l => l.s === x)); subj = names.includes(subj) ? subj : names[0];
+  const draw = () => {
+    const list = all.filter(l => l.s === subj), live = list.filter(l => l.live).length;
+    m.innerHTML = `<h1>Lectures</h1><p class="mute">${all.some(l => l.live) ? 'Choose a subject and watch in order.' : 'We are adding the lectures now. They appear here by themselves.'}</p>
+      <div class="seg lseg" role="group" aria-label="Subject">${names.map(n => `<button data-s="${n}" aria-pressed="${n === subj}">${n === 'Logical Reasoning' ? 'Logic' : n}</button>`).join('')}</div>
+      <p class="mute lcount">${live ? `${live} of ${plural(list.length, 'lecture')} ready` : plural(list.length, 'lecture')}</p>
+      <ol class="lec">${list.map((l, i) => `<li class="card${l.live ? '' : ' soon'}"><span class="ln">${l.done ? '✓' : i + 1}</span><span class="lt"><b>${esc(l.t)}</b>${l.m ? `<small>${l.m} min</small>` : ''}</span>${l.live ? `<button class="btn" data-l="${l.id}">Watch</button>` : '<span class="pill">Coming soon</span>'}</li>`).join('')}</ol>`;
+    $$('[data-s]', m).forEach(b => b.onclick = () => { subj = b.dataset.s; draw(); });
+  };
+  draw();
+}
 
 /* ---------- home ---------- */
 const subjects = () => ORDER.filter(s => cat.chapters.some(c => c.s === s)).map(s => { const x = cat.chapters.filter(c => c.s === s), t = k => x.reduce((a, c) => a + c[k], 0); return { s, n: t('n'), seen: t('seen'), ok: t('ok') }; });
