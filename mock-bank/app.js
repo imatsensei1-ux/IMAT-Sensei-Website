@@ -26,13 +26,13 @@ function login(note = '') {
 }
 const pass = resetPages({ gate, login: n => login(n), boot: n => { if (n) say(n); boot(); }, page: 'student', min: 8 });
 const WALL = {
-  none: ['Your account has no access yet', 'Your login works. Access starts when you join a program or buy the mock bank. Message us and we’ll switch it on. <a href="../#programs">See the programs</a>.'],
+  none: ['Your account has no access yet', 'Your login works. <b>Already paid?</b> We check the payment and open your access, usually within a few hours. You’ll get an email. Not joined yet? <a href="../#programs">See the programs</a>.'],
   not_open: ['The new mock bank opens soon', 'We’re testing it with a few students first. Your account and your access stay the same.'],
   paused: ['Your access is paused', 'Message us if you think this is a mistake.'], ended: ['Your access has ended', 'Your results are saved. Message us to continue.'],
   locked: ['Your account is locked for a check', 'It loaded a very large number of questions in a short time. Message us and we’ll sort it out.'],
   device: ['This account is already on two devices', 'Each account works on two devices. If you changed your phone or computer, message us and we’ll reset it.']
 };
-function wall(s) { const [h, t] = WALL[s] || WALL.none; gate(`<div class="msg"><h1>${h}</h1><p class="mute">${t}</p><a class="btn" href="https://wa.me/message/SCJN34K5T4C3E1" target="_blank" rel="noopener">Message us on WhatsApp</a><button class="link" id="ag">Check again</button><button class="link" id="so">Log out</button></div>`); $('#ag').onclick = boot; $('#so').onclick = out; }
+function wall(s) { const [h, t] = WALL[s] || WALL.none; gate(`<div class="msg"><h1>${h}</h1><p class="mute">${t}</p><a class="btn" href="https://wa.me/923710790790?text=${encodeURIComponent('Hello, I need help with my mock bank account. My email is ')}" target="_blank" rel="noopener">Message us on WhatsApp</a><button class="link" id="ag">Check again</button><button class="link" id="so">Log out</button></div>`); $('#ag').onclick = boot; $('#so').onclick = out; }
 const out = async () => { await auth.signOut(); login(); };
 async function boot() {
   const reset = auth.resetToken(); if (reset) return pass.choose(reset);
