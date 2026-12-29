@@ -213,5 +213,5 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList
 function s(){h.classList.toggle('solid',scrollY>40||n.classList.contains('open'))}addEventListener('scroll',s,{passive:true});s();document.getElementById('yr').textContent=new Date().getFullYear();
 var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12}):null;
 [].forEach.call(document.querySelectorAll('.rv'),function(el){io?io.observe(el):el.classList.add('in')})}</script>
-</body>
+<script defer src="../../assets/help.js?v=1"></script></body>
 </html>
