@@ -1,4 +1,4 @@
-import { $, $$, esc, num, plural, day, ago, clock, mins, store, auth, mb, lectures, label, figure, say, sheet, theme, line, bars, fill, inDays, resetPages, peek } from './core.js?v=e2c7a4d915';
+import { $, $$, esc, num, plural, day, ago, clock, mins, store, auth, mb, lectures, label, figure, say, sheet, theme, line, bars, fill, inDays, resetPages, peek } from './core.js?v=f741fef75d';
 const root = $('#root'), IMG = '../assets/img/', L = 'ABCDE';
 const I = { home: 'M3 11.5 12 4l9 7.5M5.5 10v10h13V10', practice: 'M4 5h11v14H4zM15 8h5v11h-5M7 9h5M7 13h5', mocks: 'M12 21a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17zM12 8v5l3 2M9.5 2h5', mistakes: 'M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM9 9l6 6M15 9l-6 6', progress: 'M4 20V4M4 20h16M8 16l4-5 3 3 5-7', lectures: 'M3 5h18v14H3zM10 9l5 3-5 3z' };
 const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${I[k]}"/></svg>`;
@@ -37,7 +37,7 @@ function wall(s) { const [h, t] = WALL[s] || WALL.none; gate(`<div class="msg"><
 const out = async () => { await auth.signOut(); login(); };
 async function boot() {
   const reset = auth.resetToken(); if (reset) return pass.choose(reset);
-  if (!auth.user) return login();
+  if (!auth.user) { if (location.hash !== '#join') return login(); history.replaceState(null, '', location.pathname); return pass.join(''); } /* #join: the thank-you page opens the sign-up form */
   try { me = await mb('me', { label: label() }); } catch (e) { if (e.code === 'signed_out') return login(); root.innerHTML = `<div class="load"><div class="empty"><p>${ERR.offline}</p><p><button class="btn" id="rt">Try again</button></p></div></div>`; $('#rt').onclick = boot; return; }
   if (me.state !== 'active') return wall(me.state);
   PAGES = ALL.filter(p => p[0] !== 'lectures' || me.staff || ['complete', 'elite', 'private'].includes(me.program));
