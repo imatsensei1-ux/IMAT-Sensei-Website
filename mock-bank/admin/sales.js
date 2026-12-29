@@ -1,6 +1,6 @@
 /* Sales list: who to message today. Pressing the green button opens WhatsApp and saves the step by itself. */
-import openGuide, { PRACTICE, numbers, FOLLOW_JOB, followUp } from './playbook.js?v=f741fef75d';
-import { $, $$, esc, num, plural, day, ago, sales as send, say, sheet } from '../core.js?v=f741fef75d';
+import openGuide, { PRACTICE, numbers, FOLLOW_JOB, followUp } from './playbook.js?v=d4440263da';
+import { $, $$, esc, num, plural, day, ago, sales as send, say, sheet } from '../core.js?v=d4440263da';
 const STAGE = { new: 'New', messaged: 'Waiting for a reply', replied: 'Replied', call: 'Call booked', offer: 'Deciding', paid: 'Paid', not_now: 'Not now', stop: 'Do not message' };
 const TOOL = { free_book: 'Free book', roadmap: 'Roadmap', diagnostic: 'Diagnostic' };
 const PROGRAMS = [['private', 'Private', 799], ['elite', 'Elite', 599], ['complete', 'Complete', 299], ['mock', 'Mock bank', 129], ['books', 'Books', 69]];

@@ -1,4 +1,4 @@
-import { $, $$, esc, num, plural, day, ago, clock, mins, store, auth, mb, lectures, label, figure, say, sheet, theme, line, bars, fill, inDays, resetPages, peek } from './core.js?v=f741fef75d';
+import { $, $$, esc, num, plural, day, ago, clock, mins, store, auth, mb, lectures, lectureVideo, label, figure, say, sheet, theme, line, bars, fill, inDays, resetPages, peek } from './core.js?v=d4440263da';
 const root = $('#root'), IMG = '../assets/img/', L = 'ABCDE';
 const I = { home: 'M3 11.5 12 4l9 7.5M5.5 10v10h13V10', practice: 'M4 5h11v14H4zM15 8h5v11h-5M7 9h5M7 13h5', mocks: 'M12 21a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17zM12 8v5l3 2M9.5 2h5', mistakes: 'M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM9 9l6 6M15 9l-6 6', progress: 'M4 20V4M4 20h16M8 16l4-5 3 3 5-7', lectures: 'M3 5h18v14H3zM10 9l5 3-5 3z' };
 const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${I[k]}"/></svg>`;
@@ -14,7 +14,7 @@ const LEVEL = { easy: 'Easy', exam: 'Exam level', hard: 'Hard' };
 const MEDIAN = 51.2;
 let me = null, home = null, cat = null, P = { subject: 'Biology' };
 
-const ERR = { offline: 'No internet connection. Check it and try again.', invalid_credentials: 'That email and password don’t match. Check them and try again.', email_not_confirmed: 'Confirm your email first. The link is in your inbox.', exam_running: 'You have another exam open. Finish it first.', empty: 'There are no questions for this choice yet.', over_request_rate_limit: 'Too many tries. Wait a minute and try again.', too_many: 'You have sent many reports today. Thank you! Try again tomorrow.' };
+const ERR = { offline: 'No internet connection. Check it and try again.', invalid_credentials: 'That email and password don’t match. Check them and try again.', email_not_confirmed: 'Confirm your email first. The link is in your inbox.', exam_running: 'You have another exam open. Finish it first.', empty: 'There are no questions for this choice yet.', over_request_rate_limit: 'Too many tries. Wait a minute and try again.', lecture_soon: 'This lecture is not ready yet. Please try again later.', lecture_limit: 'You opened many lectures in a short time. Take a break and try again in an hour.', not_in_program: 'The video lectures are part of Complete, Elite and Private.', too_many: 'You have sent many reports today. Thank you! Try again tomorrow.' };
 const oops = e => { if (/^(signed_out|access_|not_open|device)/.test(e.code)) return boot(); say(ERR[e.code] || 'Something went wrong. Try again.', true); };
 const busy = async (b, f) => { b.disabled = true; try { return await f(); } catch (e) { oops(e); } finally { b.disabled = false; } };
 
@@ -55,6 +55,7 @@ const get = async (...a) => { const s = seq, r = await mb(...a); if (s !== seq) 
 const setDue = n => { const b = $('#due'); if (b) { b.hidden = !n; b.textContent = n; } };
 async function route() {
   if (!me || me.state !== 'active') return; const k = PAGES.some(p => p[0] === location.hash.slice(1)) ? location.hash.slice(1) : 'home';
+  document.body.classList.remove('noscroll');
   $$('.side a.nav').forEach(a => a.getAttribute('href') === '#' + k ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   const m = $('#m'); if (!m) return; seq++; m.innerHTML = '<div class="load">Loading…</div>'; try { await ({ home: Home, lectures: Lectures, practice: Practice, mocks: Mocks, mistakes: Mistakes, progress: Progress })[k](m); scrollTo(0, 0); } catch (e) { if (e.stale) return; m.innerHTML = `<div class="empty"><p>${esc(ERR[e.code] || 'This page didn’t load.')}</p><p style="margin-top:14px"><button class="btn" id="rt">Try again</button></p></div>`; $('#rt').onclick = route; if (!ERR[e.code]) oops(e); }
 }
@@ -73,7 +74,29 @@ async function Lectures(m) {
       <p class="mute lcount">${live ? `${live} of ${plural(list.length, 'lecture')} ready` : plural(list.length, 'lecture')}</p>
       <ol class="lec">${list.map((l, i) => `<li class="card${l.live ? '' : ' soon'}"><span class="ln">${l.done ? '✓' : i + 1}</span><span class="lt"><b>${esc(l.t)}</b>${l.m ? `<small>${l.m} min</small>` : ''}</span>${l.live ? `<button class="btn" data-l="${l.id}">Watch</button>` : '<span class="pill">Coming soon</span>'}</li>`).join('')}</ol>`;
     $$('[data-s]', m).forEach(b => b.onclick = () => { subj = b.dataset.s; draw(); });
+    $$('[data-l]', m).forEach(b => b.onclick = () => watch(list.find(l => l.id === +b.dataset.l)));
   };
+  async function watch(l) {
+    const s = seq, live = all.filter(x => x.s === l.s && x.live), next = live[live.indexOf(l) + 1];
+    m.innerHTML = `<button class="link lback" id="lb">← All lectures</button><h1 class="vh">${esc(l.t)}</h1>
+      <div class="vid" id="vd"><div class="load">Loading the video…</div></div>
+      <div class="row vrow"><button class="btn o" id="vf">Full screen</button><button class="btn${l.done ? ' o' : ''}" id="vk"></button>${next ? '<button class="btn o" id="vn">Next lecture</button>' : ''}</div>
+      <p class="small mute">This video is for your account only, so your email address is shown on it.</p>`;
+    scrollTo(0, 0);
+    const box = $('#vd'), k = $('#vk'), mark = () => { k.textContent = l.done ? '✓ Watched' : 'Mark as watched'; k.classList.toggle('o', !!l.done); k.setAttribute('aria-pressed', !!l.done); }; mark();
+    const wide = on => { box.classList.toggle('wide', on); document.body.classList.toggle('noscroll', on); };
+    $('#lb').onclick = () => { wide(false); draw(); scrollTo(0, 0); };
+    if (next) $('#vn').onclick = () => watch(next);
+    k.onclick = async () => { k.disabled = true; try { await lectures({ done: l.id, undo: !!l.done }); l.done = !l.done; mark(); } catch (e) { oops(e); } k.disabled = false; };
+    /* full screen keeps the email on the video, so it is our own button; iPhones can't do it for a page part, so the box fills the page there */
+    $('#vf').onclick = () => { if (box.requestFullscreen) box.requestFullscreen().catch(() => wide(true)); else wide(true); };
+    try {
+      const r = await lectureVideo(l.id); if (s !== seq || !box.isConnected) return;
+      box.innerHTML = `<iframe src="${esc(r.url)}&autoplay=false&disableIosPlayer=true" title="${esc(l.t)}" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe><span class="vm" aria-hidden="true">${esc(me.email)}</span><button class="vx" aria-label="Close full screen">✕</button>`;
+      $('.vx', box).onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); wide(false); };
+      const wm = $('.vm', box), move = () => { if (!wm.isConnected) return clearInterval(t); wm.style.left = 4 + Math.random() * 52 + '%'; wm.style.top = 8 + Math.random() * 70 + '%'; }, t = setInterval(move, 15000); move();
+    } catch (e) { if (!box.isConnected) return; if (/^(signed_out|access_|device)/.test(e.code)) return boot(); box.innerHTML = `<div class="empty"><p>${esc(ERR[e.code] || 'The video didn’t load.')}</p><p style="margin-top:14px"><button class="btn" id="vr">Try again</button></p></div>`; $('#vr').onclick = () => watch(l); }
+  }
   draw();
 }
 

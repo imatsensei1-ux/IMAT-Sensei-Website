@@ -53,6 +53,7 @@ export const auth = {
 export const device = () => { let d = store.get('device'); if (!d) { d = (crypto.randomUUID?.() || Math.random().toString(36).slice(2) + Date.now().toString(36)); store.set('device', d); } return d; };
 export const label = () => { const u = navigator.userAgent, o = /iPhone|iPad/.exec(u)?.[0] || (/Android/.test(u) ? 'Android phone' : /Windows/.test(u) ? 'Windows computer' : /Mac/.test(u) ? 'Mac' : 'Computer'); return `${o}, ${/Edg/.test(u) ? 'Edge' : /Chrome|CriOS/.test(u) ? 'Chrome' : /Firefox/.test(u) ? 'Firefox' : 'Safari'}`; };
 export const mb = async (a, p = {}) => { await fresh(); return call('/rest/v1/rpc/mb', { a, d: device(), p }); };
+export const lectureVideo = async l => { await fresh(); return call('/functions/v1/lecture-video', { d: device(), l }); };
 export const lectures = async (p = {}) => { await fresh(); return call('/rest/v1/rpc/mb_lectures', { d: device(), ...p }); };
 export const admin = async (a, p = {}) => { await fresh(); return call('/rest/v1/rpc/mb_admin', { a, p }); };
 export const sales = async (a, p = {}) => { await fresh(); return call('/rest/v1/rpc/mb_sales', { a, p }); };
