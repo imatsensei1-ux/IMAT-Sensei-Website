@@ -17,7 +17,7 @@
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.sst .sgo'); if (!b) return;
-    var v = b.parentNode.querySelector('video'); b.remove(); v.controls = true; v.focus(); var p = v.play(); if (p) p.catch(function () {});
+    var v = b.parentNode.querySelector('video'); b.remove(); v.controls = true; v.focus(); var p = v.play(); if (p) p.catch(function () {}); window.ISStep && ISStep('v2');
   });
   /* The exam year the student picks goes into the ready WhatsApp message. */
   document.addEventListener('change', function (e) {
@@ -37,7 +37,7 @@
       go.innerHTML = '<button type="button" class="btn" data-next>' + o.go + '</button>' + (o.wa ? '<a class="btn ghost" href="' + o.wa.href + '" target="_blank" rel="noopener">' + o.wa.cta + '</a>' : '');
     }
     el.querySelector('.sgo').onclick = function () { this.remove(); v.controls = true; v.focus(); var p = v.play(); if (p) p.catch(function () {}); };
-    v.addEventListener('play', ready); v.addEventListener('ended', function () { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); var b = go.querySelector('.btn'); if (b) b.focus(); });
+    v.addEventListener('play', function () { ready(); window.ISStep && ISStep(o.key === 'isV1' ? 'v1' : 'v2'); }); v.addEventListener('ended', function () { window.ISStep && ISStep(o.key === 'isV1' ? 'v1_end' : 'v2_end'); if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); var b = go.querySelector('.btn'); if (b) b.focus(); });
     go.onclick = function (e) { if (e.target.closest('[data-next]')) { v.pause(); o.onGo(); } };
   }
   function seen(k) { try { return sessionStorage.getItem(k) === '1'; } catch (e) { return false; } }

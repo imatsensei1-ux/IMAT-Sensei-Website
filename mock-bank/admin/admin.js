@@ -1,5 +1,5 @@
-import { $, $$, esc, num, plural, day, ago, mins, store, auth, admin as send, say, sheet, bars, resetPages, peek, sales } from '../core.js?v=e1230a7c51';
-import salesPage from './sales.js?v=e1230a7c51';
+import { $, $$, esc, num, plural, day, ago, mins, store, auth, admin as send, say, sheet, bars, resetPages, peek, sales } from '../core.js?v=d982641f65';
+import salesPage from './sales.js?v=d982641f65';
 let seq = 0;
 const admin = async (...a) => { const s = seq, r = await send(...a); if (s !== seq) throw { stale: true }; return r; }; /* a page left behind never draws over the new one */
 const root = $('#root'), IMG = '../../assets/img/', L = 'ABCDE';
@@ -42,6 +42,7 @@ async function boot(note = '') {
     if (e.code === 'not_staff') { gate('<div class="msg"><h1>This account isn’t an admin</h1><p class="mute">Log in with the owner’s account.</p><button class="btn" id="so">Use another account</button></div>'); $('#so').onclick = async () => { await auth.signOut(); login(); }; return; }
     gate('<div class="msg"><p>No connection to the server.</p><button class="btn" id="rt">Try again</button></div>'); $('#rt').onclick = () => boot(note); return;
   }
+  try { localStorage.setItem('isOwner', '1'); } catch (e) {}
   root.innerHTML = `<div id="app"><nav class="side" aria-label="Admin"><a class="brand" href="#overview"><img src="${IMG}logo.png" alt="">Admin</a>${Object.entries(PAGES).map(([k, [n, d]]) => `<a class="nav" href="#${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>${n}${k === 'reports' || k === 'sales' ? `<span class="badge" id="${k === 'sales' ? 'sb' : 'rb'}" hidden></span>` : ''}</a>`).join('')}<a class="nav" href="../" style="margin-top:auto">Student view</a><button class="me" id="so"><span>Log out</span></button></nav><main id="m"></main></div>`;
   $('#so').onclick = async () => { await auth.signOut(); login(); }; route(); sales('count').then(x => badge(x.due, '#sb')).catch(() => {});
 }

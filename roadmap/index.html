@@ -51,7 +51,7 @@ body.no-bear .slot{display:none}
 .lf-err{color:var(--bad);font-weight:600;min-height:1.2em;margin:4px 0 10px}.lf .btn{width:100%}.lf-note{font-size:.82rem;color:var(--mute);text-align:center;margin:10px 0 0}
 @media (max-width:819px){.slot:not([data-m]){display:none}.sec{padding:64px 0}.head{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
-</style>
+#rm-v2{padding-top:28px}</style>
 <style>
 .phero{background:var(--navy);color:#fff;padding:140px 0 64px;position:relative;overflow:hidden;isolation:isolate}
 .phero::before{content:"";position:absolute;width:620px;height:620px;border-radius:50%;background:#2457f5;filter:blur(90px);opacity:.45;right:-180px;top:-260px;z-index:-1}
@@ -165,7 +165,7 @@ nav.open{display:flex}nav a{padding:10px 0}nav .btn{margin-top:8px}}
   <p class="src" style="text-align:center;margin:10px 0 0">Free. Takes under a minute.</p>
 </form>
 <div id="rmout" class="rmo" hidden></div>
-</div></section><script src="../assets/leads.js?v=4"></script><script src="../assets/stories.js?v=4"></script>
+</div></section><script src="../assets/count.js?v=1"></script><script src="../assets/leads.js?v=4"></script><script src="../assets/stories.js?v=5"></script>
 <script>{
 var B='../',WA='https://wa.me/923710790790?text=Hello%20Yousaf%2C%20I%20made%20my%20free%20roadmap%20and%20want%20to%20ask%20about%20my%20plan.';
 var SUBJ=[['bio','Biology',23],['chem','Chemistry',15],['phys','Physics and maths',13],['logic','Logic and general knowledge',9]];
@@ -206,7 +206,7 @@ function render(p,full){
   if(!full){
     h='<div class="teaser rv in"><span class="tag">Your roadmap is ready</span><h2 style="margin-top:12px">'+p.weeks+' weeks, about '+p.total+' study hours, 4 phases</h2><p class="lead" style="margin:0 auto">Tell us where to send a copy and your full plan opens right here.</p></div><div class="gate" id="rmlead"></div>';
     out.innerHTML=h;out.hidden=false;out.scrollIntoView({block:'start'});
-    ISLead.mount(document.getElementById('rmlead'),{source:'roadmap',emailHint:'your roadmap is sent here',applicant:p.ap,askType:false,cta:'Show my full roadmap',details:function(){return{months:p.mo,hours_per_week:p.hr,level:p.lv,weakest:p.wk,applicant:p.ap,weeks:p.weeks,hours_total:p.total,link:rlink(p)}},onDone:function(){try{sessionStorage.setItem('isRmLead','1')}catch(e){}render(p,true)}});
+    ISLead.mount(document.getElementById('rmlead'),{source:'roadmap',emailHint:'your roadmap is sent here',applicant:p.ap,askType:false,cta:'Show my full roadmap',details:function(){return{months:p.mo,hours_per_week:p.hr,level:p.lv,weakest:p.wk,applicant:p.ap,weeks:p.weeks,hours_total:p.total,link:rlink(p)}},onDone:function(){try{sessionStorage.setItem('isRmLead','1')}catch(e){}watchPlan(p)}});
     return;
   }
   h+='<div class="rsum"><div><b>'+p.weeks+'</b><span>weeks until the IMAT</span></div><div><b>'+p.total+'</b><span>study hours available</span></div><div><b>'+p.hr+'</b><span>hours a week</span></div><div><b>'+(p.ap==='eu'?'EU':'Non-EU')+'</b><span>admissions route</span></div></div>';
@@ -215,11 +215,20 @@ function render(p,full){
   h+='<h2>Your study plan</h2>'+p.phases.map(function(ph,i){return '<div class="phase"><span class="pn">'+(i+1)+'</span><h3>'+ph[0]+'</h3><p class="wk">'+wk(ph[1][0],ph[1][1])+'</p><ul>'+ph[2].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'}).join('');
   var steps=p.ap==='eu'?EU:NONEU;
   h+='<div class="adm"><h2>Your admissions checklist ('+(p.ap==='eu'?'EU':'non-EU')+')</h2><p>Typical timing from recent years. Exact dates change every year, so always confirm them on Universitaly and your university\'s website.'+(p.country&&p.ap!=='eu'?' For '+p.country.replace(/[<>&]/g,'')+', use the Italian embassy or consulate that covers your city.':'')+'</p><ol>'+steps.map(function(s){return '<li><b>'+s[0]+'</b><span>'+s[1]+'<small>'+s[2]+' <a href="'+B+'blog/'+s[3]+'/">Read the guide</a></small></span></li>'}).join('')+'</ol></div>';
-  h+='<div class="rmtools"><button class="btn ghost sm" type="button" onclick="window.print()">Save as PDF or print</button><a class="btn sm" href="'+B+'diagnostic/">Take the free diagnostic</a><a class="btn ghost sm" href="'+WA+'">Ask Yousaf about your plan</a><button class="btn ghost sm" type="button" id="rmagain">Change my answers</button></div>';
-  h+=ISStories.html({title:'Not sure about your plan?',text:'Watch how the four steps work, then send me your roadmap and ask me anything.',href:ISStories.wa('Hello Yousaf, I made my free roadmap and want to ask about my plan: '+rlink(p)),cta:'Ask Yousaf on WhatsApp'});
+  h+='<div class="rmtools"><button class="btn ghost sm" type="button" onclick="window.print()">Save as PDF or print</button><a class="btn ghost sm" href="'+WA+'">Ask Yousaf about your plan</a><button class="btn ghost sm" type="button" id="rmagain">Change my answers</button></div>';
+  h+='<div class="cta2"><div><h2>Next: find out what is costing you marks</h2><p>Your plan works best when it starts with your weak sections. The free diagnostic has 30 questions and shows you which ones they are.</p></div><div class="btns"><a class="btn" data-next-dx href="'+B+'diagnostic/">Take the free diagnostic</a></div></div>';
+  var sawIt=ISStories.seen('isV2');
+  h+=ISStories.html({novid:sawIt,title:'Not sure about your plan?',text:(sawIt?'Send':'Watch how the four steps work, then send')+' me your roadmap and ask me anything.',href:ISStories.wa('Hello Yousaf, I made my free roadmap and want to ask about my plan: '+rlink(p)),cta:'Ask Yousaf on WhatsApp'});
   h+='<div class="cta2"><div><h2>Want this plan done with you?</h2><p>Our programs give you the lectures, the 2,000+ question mock bank, 12 full mocks and the mistake book that this roadmap is built around.</p></div><div class="btns"><a class="btn" href="'+B+'#programs">See the programs</a><a class="btn ghost" href="'+B+'books/">Start with the books</a></div></div>';
   out.innerHTML=h;out.hidden=false;f.hidden=true;out.scrollIntoView({block:'start'});
   document.getElementById('rmagain').addEventListener('click',function(){out.hidden=true;f.hidden=false;f.scrollIntoView({block:'start'})});
+}
+/* After the form, the longer video comes in front of the plan. The student can always skip it. */
+function watchPlan(p){
+  if(ISStories.seen('isV2')){render(p,true);return}
+  out.innerHTML='<div id="rm-v2"></div>';
+  ISStories.step(document.getElementById('rm-v2'),{video:'after-sign-up',key:'isV2',play:'Play, 5 minutes',title:'One last step before your roadmap',text:'We are sending it to your inbox now. Watch this first, so you know how to use your plan.',note:'Yousaf explains the four steps, then four students talk about their preparation. Bilal studied one-to-one. Results differ from student to student.',go:'Open my roadmap',skip:'Skip the video and open my roadmap',wa:{href:ISStories.wa('Hello Yousaf, I made my free roadmap and want to ask about my plan: '+rlink(p)),cta:'Send my roadmap on WhatsApp'},onGo:function(){render(p,true)}});
+  out.scrollIntoView({block:'start'});var t=out.querySelector('h2');if(t)t.focus({preventScroll:true});
 }
 function rlink(p){return location.origin+location.pathname+'#rm='+[p.ap,p.mo,p.hr,p.lv,p.wk,encodeURIComponent(p.country||'')].join('.')}
 (function(){var m=location.hash.match(/^#rm=([a-z_]+)\.(\d+)\.(\d+)\.(\d)\.([a-z]+)\.(.*)$/);if(!m)return;

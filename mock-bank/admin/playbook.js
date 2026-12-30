@@ -1,6 +1,6 @@
 /* The sales playbook inside the sales list: what to ask, what to recommend, the call, objections and the numbers.
    Words come from the doc "IMAT Sensei sales playbook". Change them there first. */
-import { $, $$, esc, num } from '../core.js?v=e1230a7c51';
+import { $, $$, esc, num } from '../core.js?v=d982641f65';
 const first = p => String(p.name || '').trim().split(/\s+/)[0] || 'there';
 const wa = (p, t) => { const w = String(p.whatsapp || '').replace(/\D/g, ''); return w ? `https://wa.me/${w}?text=${encodeURIComponent(t)}` : p.email ? `mailto:${encodeURIComponent(p.email).replace('%40', '@')}?subject=${encodeURIComponent('Your IMAT preparation')}&body=${encodeURIComponent(t)}` : ''; };
 export const PRACTICE = ['Rest day. Read your week in the evening email.', 'the opening. Say what will happen on the call and get a yes.', 'discovery. Ask, repeat back what they said, ask again.', 'the pitch. Two minutes, only problems they named.', 'asking. Say the price, then stay silent for eight seconds.', 'your hardest chat this week. Read it again and find the step you missed.', 'open students. Give every one of them a next step.'];
@@ -47,10 +47,18 @@ export default function openGuide(p, at, { send, sheet, say, oops, busy, change,
   draw();
 }
 
+// The path of a visitor on the website: how many people took each step, and where most of them leave.
+export function path(a = {}, b = {}) {
+  const S = [['dx', 'Opened the diagnostic'], ['v1', 'Played the short video'], ['test', 'Started the test'], ['test_done', 'Finished the test'], ['report', 'Asked for the report'], ['v2', 'Played the 5-minute video'], ['wa', 'Pressed WhatsApp'], ['call', 'Pressed the 20-minute call'], ['buy', 'Pressed a buy button']];
+  if (!a.dx && !a.home) return `<section class="card nb"><h2>The path on your website</h2><p class="mute">Counting started on 31 December 2026. The first numbers show up here as soon as students visit.</p></section>`;
+  let low = null; [['dx', 'test', 'Most people leave before they start the test.'], ['test', 'test_done', 'Most people start the test but do not finish it.'], ['test_done', 'report', 'People finish the test but do not leave their details.'], ['report', 'wa', 'People get the report but do not write to you.']].forEach(([x, y, t]) => { const r = (a[x] || 0) >= 20 ? (a[y] || 0) / a[x] : null; if (r != null && (!low || r < low.r)) low = { r, t }; });
+  return `<section class="card nb"><h2>The path on your website</h2><p class="mute">${low ? `<b>Biggest leak:</b> ${low.t}` : 'Wait for about 20 visitors before you judge these numbers.'}</p><div class="tw"><table><thead><tr><th>Step</th><th>This month</th><th>Out of 100 who opened the diagnostic</th><th>Last month</th></tr></thead><tbody>${S.map(([k, t]) => `<tr><td>${t}</td><td>${num(a[k] || 0)}</td><td>${a.dx && ['v1', 'test', 'test_done', 'report'].includes(k) ? Math.round((a[k] || 0) / a.dx * 100) : '–'}</td><td>${num(b[k] || 0)}</td></tr>`).join('')}</tbody></table></div><p class="small mute">Each person counts once a day for each step. ${num(a.home || 0)} opened the homepage, ${num(a.next || 0)} went from the free book or roadmap to the diagnostic. Your own visits are not counted on a device where you opened this page.</p></section>`;
+}
 export function numbers({ month: a, before: b, all }) {
   const pc = (x, y) => y ? Math.round(x / y * 100) : null, show = v => v == null ? '–' : v + '%';
   const rows = [['New students', a.new, b.new, 40, '', 'Reels, the free book and the diagnostic'], ['Answered the questions', pc(a.answered, a.written), pc(b.answered, b.written), 50, '%', 'Your first message is too long'], ['Came to the booked call', pc(a.showed, a.showed + a.noshow), pc(b.showed, b.showed + b.noshow), 70, '%', 'Book the same or next day'], ['Calls that end in a sale', pc(a.call_sales, a.showed), pc(b.call_sales, b.showed), 30, '%', 'Ask more questions first, then ask for the sale'], ['Chats that pay', pc(a.sales, a.written), pc(b.sales, b.written), 15, '%', 'Look at the first red line above'], ['Paid the list price', pc(a.list_price, a.sales), pc(b.list_price, b.sales), 100, '%', 'One price list, no discounts in chat']];
   const f = (v, u) => u ? show(v) : num(v), low = rows.find(r => r[1] != null && r[1] < r[3]);
   return `<section class="card nb"><h2>This month</h2><p class="mute">${low ? `<b>Fix this first:</b> ${low[0].toLowerCase()}. ${low[5]}.` : 'Nothing is under target so far.'}</p><div class="tw"><table><thead><tr><th>Step</th><th>Now</th><th>Target</th><th>Last month</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r[0]}${r[1] != null && r[1] < r[3] ? `<br><span class="small mute">${r[5]}</span>` : ''}</td><td class="${r[1] == null ? '' : r[1] < r[3] ? 'bad' : 'ok'}">${f(r[1], r[4])}</td><td>${r[3]}${r[4]}</td><td>${f(r[2], r[4])}</td></tr>`).join('')}</tbody></table></div><p class="small mute">${num(a.sales)} sales, €${num(a.euros)} this month. ${num(a.friends)} people came through a friend.</p></section>
+  ${path(a.path, b.path)}
   <section class="card nb"><h2>When to hire your first salesperson</h2><p>${num(all.showed)} of 30 calls done. ${all.showed ? pc(all.call_sales, all.showed) + '% of them ended in a sale (you need 30%).' : 'You need 3 in 10 to end in a sale.'} You also need about 60 new students a month, two months in a row.</p></section>`;
 }
