@@ -9,7 +9,7 @@
   function html(o) {
     return '<section class="sst' + (o.one ? ' one' : '') + '"><div class="sv"><video preload="none" playsinline poster="' + base + 'webp"><source src="' + base + 'mp4" type="video/mp4"><track kind="captions" src="' + base + 'en.vtt" srclang="en" label="English"></video>' +
       '<button type="button" class="sgo" aria-label="Play the video from Yousaf, 5 minutes"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Watch, 5 minutes</span></button></div>' +
-      '<div><h2>' + o.title + '</h2><p>' + o.text + '</p><a class="btn" href="' + o.href + '" target="_blank" rel="noopener">' + o.cta + '</a><p class="src">Yousaf explains the four steps, then students speak in their own words. Bilal studied one-to-one. Results differ from student to student.</p></div></section>';
+      '<div><h2>' + o.title + '</h2><p>' + o.text + '</p><a class="btn" href="' + o.href + '" target="_blank" rel="noopener">' + o.cta + '</a><p class="src">Yousaf explains the four steps, then four students talk about their preparation. Bilal studied one-to-one. Results differ from student to student.</p></div></section>';
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.sst .sgo'); if (!b) return;
