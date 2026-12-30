@@ -165,7 +165,7 @@ nav.open{display:flex}nav a{padding:10px 0}nav .btn{margin-top:8px}}
   <p class="src" style="text-align:center;margin:10px 0 0">Free. Takes under a minute.</p>
 </form>
 <div id="rmout" class="rmo" hidden></div>
-</div></section><script src="../assets/leads.js?v=4"></script>
+</div></section><script src="../assets/leads.js?v=4"></script><script src="../assets/stories.js?v=2"></script>
 <script>{
 var B='../',WA='https://wa.me/923710790790?text=Hello%20Yousaf%2C%20I%20made%20my%20free%20roadmap%20and%20want%20to%20ask%20about%20my%20plan.';
 var SUBJ=[['bio','Biology',23],['chem','Chemistry',15],['phys','Physics and maths',13],['logic','Logic and general knowledge',9]];
@@ -216,6 +216,7 @@ function render(p,full){
   var steps=p.ap==='eu'?EU:NONEU;
   h+='<div class="adm"><h2>Your admissions checklist ('+(p.ap==='eu'?'EU':'non-EU')+')</h2><p>Typical timing from recent years. Exact dates change every year, so always confirm them on Universitaly and your university\'s website.'+(p.country&&p.ap!=='eu'?' For '+p.country.replace(/[<>&]/g,'')+', use the Italian embassy or consulate that covers your city.':'')+'</p><ol>'+steps.map(function(s){return '<li><b>'+s[0]+'</b><span>'+s[1]+'<small>'+s[2]+' <a href="'+B+'blog/'+s[3]+'/">Read the guide</a></small></span></li>'}).join('')+'</ol></div>';
   h+='<div class="rmtools"><button class="btn ghost sm" type="button" onclick="window.print()">Save as PDF or print</button><a class="btn sm" href="'+B+'diagnostic/">Take the free diagnostic</a><a class="btn ghost sm" href="'+WA+'">Ask Yousaf about your plan</a><button class="btn ghost sm" type="button" id="rmagain">Change my answers</button></div>';
+  h+=ISStories.html({title:'Not sure about your plan?',text:'Watch how the four steps work, then send me your roadmap and ask me anything.',href:ISStories.wa('Hello Yousaf, I made my free roadmap and want to ask about my plan: '+rlink(p)),cta:'Ask Yousaf on WhatsApp'});
   h+='<div class="cta2"><div><h2>Want this plan done with you?</h2><p>Our programs give you the lectures, the 2,000+ question mock bank, 12 full mocks and the mistake book that this roadmap is built around.</p></div><div class="btns"><a class="btn" href="'+B+'#programs">See the programs</a><a class="btn ghost" href="'+B+'books/">Start with the books</a></div></div>';
   out.innerHTML=h;out.hidden=false;f.hidden=true;out.scrollIntoView({block:'start'});
   document.getElementById('rmagain').addEventListener('click',function(){out.hidden=true;f.hidden=false;f.scrollIntoView({block:'start'})});
