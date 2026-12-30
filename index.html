@@ -198,7 +198,7 @@ nav.open{display:flex}nav a{padding:10px 0}nav .btn{margin-top:8px}}
     <div><span class="tag">From Yousaf</span><h2 id="vsl-h">Start with a test, not with chapter 1</h2><p class="lead">In under a minute: how Bilal went from 65 in his first mock to 80.90 in the real IMAT, and the first step I give every student.</p><a class="btn" href="diagnostic/">Take the free diagnostic</a><p class="src">Bilal studied one-to-one with Yousaf. Results differ from student to student.</p></div>
   </div>
 </section>
-<script>(function(){var b=document.getElementById('vgo'),v=document.getElementById('vvid'),w=document.getElementById('vplay');b.onclick=function(){w.classList.add('on');v.controls=true;v.play().catch(function(){});v.focus()};v.onended=function(){v.controls=false;w.classList.remove('on');v.load()}})()</script>
+<script>(function(){var b=document.getElementById('vgo'),v=document.getElementById('vvid'),w=document.getElementById('vplay');b.onclick=function(){try{sessionStorage.setItem('isV1','1')}catch(e){}w.classList.add('on');v.controls=true;v.play().catch(function(){});v.focus()};v.onended=function(){v.controls=false;w.classList.remove('on');v.load()}})()</script>
 
 <style>
 .free{padding:72px 0;background:var(--bg)}
