@@ -18,7 +18,7 @@
   if (p === '/') ISStep('home'); else if (/^\/diagnostic\/$/.test(p)) { if (location.hash.length < 3) ISStep('dx'); } else if (/^\/watch\/$/.test(p)) ISStep('watch');
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]'); if (!a) return; var h = a.href;
-    if (a.hasAttribute('data-call')) ISStep('call'); if (/wa\.me|whatsapp\.com/.test(h)) ISStep('wa'); else if (/whop\.com|gumroad\.com/.test(h)) ISStep('buy');
+    if (/wa\.me|whatsapp\.com/.test(h)) ISStep('wa'); else if (/whop\.com|gumroad\.com/.test(h)) ISStep('buy');
     if (a.hasAttribute('data-next-dx')) ISStep('next');
   }, true);
 })();
