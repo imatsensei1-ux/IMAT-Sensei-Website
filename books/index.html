@@ -103,6 +103,8 @@ body.no-bear .slot{display:none}
 @media (max-width:980px){.books{grid-template-columns:1fr;padding:30px 24px}.shelf{--w:118px;--gap:58px;height:270px;order:-1}}
 @media (max-width:420px){.shelf{--w:96px;--gap:46px;height:220px}}
 .bpk{margin:14px 0 0!important;font-size:.93rem}.bpk a{color:#fff;font-weight:600}.books .fine{margin-top:16px;font-size:.93rem;color:#a8bbe6}.books .fine a{color:#fff;font-weight:600}
+.agree{margin:16px 0 0;padding:16px 18px;border:1px solid #ffffff30;border-radius:16px;background:#ffffff0d;scroll-margin-top:110px}.books .agree p{font-size:.93rem;margin:0 0 12px}.agree a{color:#fff;font-weight:600}
+.agree label{display:flex;gap:12px;align-items:flex-start;color:#fff;font-size:.97rem;line-height:1.5;margin:0 0 16px;cursor:pointer}.agree input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:#2457f5}.agree :focus-visible{outline-color:#fff}
 </style><style>.proofrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 22px;margin:0 0 26px;padding:16px 22px;border-radius:18px;background:var(--navy);color:#fff;text-decoration:none;box-shadow:var(--shadow)}
 .proofrow .pl{font-weight:700}.proofrow .ps{display:flex;gap:18px}.proofrow .ps b{font:800 1.5rem var(--hd);color:#f0cd7c;letter-spacing:-.02em}.proofrow .pg{color:#b9c9ef;font-weight:600}.proofrow:hover .pg{color:#fff}
 .promise{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0 8px}.promise .pc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 24px;border-left:4px solid #14a46c}
@@ -160,9 +162,14 @@ nav.open{display:flex}nav a{padding:10px 0}nav .btn{margin-top:8px}}
         <h3>All 5 IMAT books, second edition</h3>
         <p>552 pages that show you what the exam has really asked and which chapters to study first. Each book has worked examples, a summary for every chapter, its own study plan and a plan for the last two weeks.</p>
         <ul class="blist"><li>Biology</li><li>Chemistry</li><li>Physics</li><li>Mathematics</li><li>Logic, reading and general knowledge</li></ul>
-        <div class="bp"><p class="price">&euro;69<small>one-time, all 5 books</small></p><a class="btn sm" href="https://whop.com/imatsensei-com/imat-books">Buy the 5 books</a></div>
+        <div class="bp"><p class="price">&euro;69<small>one-time, all 5 books</small></p></div>
+        <form class="agree" id="buy" action="https://whop.com/imatsensei-com/imat-books" method="get">
+          <p>Full refund within 14 days if you have not opened or downloaded any book. After that, only if something is wrong with the books. <a href="../terms/#book-refunds">How book refunds work</a></p>
+          <label><input type="checkbox" required><span>I want access to the books straight away. I understand that once I open or download a book, I lose my 14-day right to cancel.</span></label>
+          <button class="btn sm" type="submit">Buy the 5 books</button>
+        </form>
         <p class="bpk">Paying from Pakistan? <a href="https://wa.me/923710790790?text=Hello%2C%20I%20am%20interested%20in%20the%20IMAT%20books.">Order on WhatsApp</a> and pay by bank transfer or Easypaisa.</p>
-        <p class="fine">PDF download after payment, with a 7-day refund. <a href="../terms/">Terms and refunds</a>. For practice questions, use the mock bank below. Every program already includes these books.</p>
+        <p class="fine">PDF download after payment. Not sure yet? <a href="#free-biology">Read the free Biology book first</a>. For practice questions, use the mock bank below. Every program already includes these books.</p>
       </div>
       <div class="shelf" role="img" aria-label="Covers of the five IMAT Sensei preparation books by Yousaf Smaid">
         <img class="cov" style="--i:0" src="../assets/img/book-logic-2027.webp" alt="" width="480" height="679" loading="lazy">
@@ -225,5 +232,5 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList
 function s(){h.classList.toggle('solid',scrollY>40||n.classList.contains('open'))}addEventListener('scroll',s,{passive:true});s();document.getElementById('yr').textContent=new Date().getFullYear();
 var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12}):null;
 [].forEach.call(document.querySelectorAll('.rv'),function(el){io?io.observe(el):el.classList.add('in')})}</script>
-<script defer src="../assets/help.js?v=2"></script></body>
+<script defer src="../assets/help.js?v=3"></script></body>
 </html>
