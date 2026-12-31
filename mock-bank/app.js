@@ -1,4 +1,4 @@
-import { $, $$, esc, num, plural, day, ago, clock, mins, store, auth, mb, lectures, lectureVideo, label, figure, say, sheet, theme, line, bars, fill, inDays, resetPages, peek } from './core.js?v=d982641f65';
+import { $, $$, esc, num, plural, day, ago, clock, mins, store, auth, mb, lectures, lectureVideo, label, figure, say, sheet, theme, line, bars, fill, inDays, resetPages, peek } from './core.js?v=n31dec';
 const root = $('#root'), IMG = '../assets/img/', L = 'ABCDE';
 const I = { home: 'M3 11.5 12 4l9 7.5M5.5 10v10h13V10', practice: 'M4 5h11v14H4zM15 8h5v11h-5M7 9h5M7 13h5', mocks: 'M12 21a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17zM12 8v5l3 2M9.5 2h5', mistakes: 'M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM9 9l6 6M15 9l-6 6', progress: 'M4 20V4M4 20h16M8 16l4-5 3 3 5-7', lectures: 'M3 5h18v14H3zM10 9l5 3-5 3z' };
 const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${I[k]}"/></svg>`;
@@ -27,17 +27,19 @@ function login(note = '') {
 }
 const pass = resetPages({ gate, login: n => login(n), boot: n => { if (n) say(n); boot(); }, page: 'student', min: 8 });
 const WALL = {
-  none: ['Your account has no access yet', 'Your login works. <b>Already paid?</b> We check the payment and open your access, usually within a few hours. You’ll get an email. Not joined yet? <a href="../#programs">See the programs</a>.'],
+  none: ['Your account has no access yet', 'Your account is ready. <b>Already paid?</b> We are checking your payment. Your access opens within a few hours, and we email you as soon as it is ready. <b>Paid with a different email?</b> Message us with both, so we can find your payment. Not joined yet? <a href="../#programs">See the programs</a>.'],
   not_open: ['The new mock bank opens soon', 'We’re testing it with a few students first. Your account and your access stay the same.'],
   paused: ['Your access is paused', 'Message us if you think this is a mistake.'], ended: ['Your access has ended', 'Your results are saved. Message us to continue.'],
   locked: ['Your account is locked for a check', 'It loaded a very large number of questions in a short time. Message us and we’ll sort it out.'],
   device: ['This account is already on two devices', 'Each account works on two devices. If you changed your phone or computer, message us and we’ll reset it.']
 };
-function wall(s) { const [h, t] = WALL[s] || WALL.none; gate(`<div class="msg"><h1>${h}</h1><p class="mute">${t}</p><a class="btn" href="https://wa.me/923710790790?text=${encodeURIComponent('Hello, I need help with my mock bank account. My email is ')}" target="_blank" rel="noopener">Message us on WhatsApp</a><button class="link" id="ag">Check again</button><button class="link" id="so">Log out</button></div>`); $('#ag').onclick = boot; $('#so').onclick = out; }
+function wall(s) { const [h, t] = WALL[s] || WALL.none, who = auth.user?.email || ''; gate(`<div class="msg"><h1>${h}</h1><p class="mute">${t}</p>${who ? `<p class="small mute">You are logged in as <b>${esc(who)}</b></p>` : ''}<a class="btn" href="https://wa.me/923710790790?text=${encodeURIComponent('Hello, I need help with my mock bank account. My account email is ' + who + (s === 'none' || !WALL[s] ? '. I paid with this email: ' : '. '))}" target="_blank" rel="noopener">Message us on WhatsApp</a><button class="link" id="ag">Check again</button><button class="link" id="so">Log out</button></div>`); $('#ag').onclick = boot; $('#so').onclick = out; }
 const out = async () => { await auth.signOut(); login(); };
+/* the email they already gave us for the diagnostic or roadmap, so they keep using the same one */
+const leadMail = () => { try { return JSON.parse(localStorage.getItem('isLead') || '{}').email || ''; } catch { return ''; } };
 async function boot() {
   const reset = auth.resetToken(); if (reset) return pass.choose(reset);
-  if (!auth.user) { if (location.hash !== '#join') return login(); history.replaceState(null, '', location.pathname); return pass.join(''); } /* #join: the thank-you page opens the sign-up form */
+  if (!auth.user) { if (location.hash !== '#join') return login(); history.replaceState(null, '', location.pathname); return pass.join(leadMail()); } /* #join: the thank-you page opens the sign-up form */
   try { me = await mb('me', { label: label() }); } catch (e) { if (e.code === 'signed_out') return login(); root.innerHTML = `<div class="load"><div class="empty"><p>${ERR.offline}</p><p><button class="btn" id="rt">Try again</button></p></div></div>`; $('#rt').onclick = boot; return; }
   if (me.state !== 'active') return wall(me.state);
   PAGES = ALL.filter(p => p[0] !== 'lectures' || me.staff || ['complete', 'elite', 'private'].includes(me.program));

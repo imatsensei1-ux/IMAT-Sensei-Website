@@ -1,6 +1,6 @@
 /* The sales playbook inside the sales list: what to ask, what to recommend, the call, objections and the numbers.
    Words come from the doc "IMAT Sensei sales playbook". Change them there first. */
-import { $, $$, esc, num } from '../core.js?v=d982641f65';
+import { $, $$, esc, num } from '../core.js?v=n31dec';
 const first = p => String(p.name || '').trim().split(/\s+/)[0] || 'there';
 const wa = (p, t) => { const w = String(p.whatsapp || '').replace(/\D/g, '').replace(/^0(3\d{9})$/, '92$1'); return w ? `https://wa.me/${w}?text=${encodeURIComponent(t)}` : p.email ? `mailto:${encodeURIComponent(p.email).replace('%40', '@')}?subject=${encodeURIComponent('Your IMAT preparation')}&body=${encodeURIComponent(t)}` : ''; };
 export const PRACTICE = ['Rest day. Read your week in the evening email.', 'the first message. Short, their name, one question.', 'asking. One question at a time, then repeat back what they said.', 'the voice note. Under 90 seconds, only problems they named.', 'the price. Say it once, ask your question, then wait for the answer.', 'your hardest chat this week. Read it again and find the step you missed.', 'open students. Give every one of them a next step.'];
