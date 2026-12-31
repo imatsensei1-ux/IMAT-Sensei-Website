@@ -149,22 +149,23 @@ nav.open{display:flex}nav a{padding:10px 0}nav .btn{margin-top:8px}}
   </div>
 </header>
 <main id="main">
-<section class="phero"><div class="wrap"><h1>Cancel a purchase</h1><p class="lead">Changed your mind? You can cancel (withdraw from the contract) here within 14 days. You do not need to give a reason.</p></div></section>
+<section class="phero"><div class="wrap"><h1>Cancel a purchase</h1><p class="lead">Changed your mind? You can cancel (withdraw from the contract) here within 14 days.</p></div></section>
 <section class="sec"><div class="wrap"><style>.cx{max-width:620px}.cx form,.cx .box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:var(--shadow)}
 .cx label{display:block;font-weight:700;margin:0 0 6px}.cx label small{font-weight:500;color:var(--mute)}.cx input:not(.hp),.cx select{width:100%;min-height:50px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 1rem var(--bd);padding:0 14px;margin:0 0 18px}
-.cx .btn{width:100%}.cx .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.cx .er{color:var(--bad);font-weight:600;margin:0 0 12px}.cx .er:empty{display:none}.cx dl{margin:0 0 20px}.cx dt{color:var(--mute);font-size:.9rem}.cx dd{margin:0 0 12px;font-weight:700;overflow-wrap:anywhere}
+.cx textarea{width:100%;min-height:104px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 1rem/1.5 var(--bd);padding:12px 14px;margin:0 0 18px;resize:vertical}.cx .hint{color:var(--mute);font-size:.92rem;margin:0 0 8px}.cx .btn{width:100%}.cx .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.cx .er{color:var(--bad);font-weight:600;margin:0 0 12px}.cx .er:empty{display:none}.cx dl{margin:0 0 20px}.cx dt{color:var(--mute);font-size:.9rem}.cx dd{margin:0 0 12px;font-weight:700;overflow-wrap:anywhere}
 .cx .bk3{background:none;border:0;color:var(--link);font:700 1rem var(--bd);min-height:44px;margin-top:8px;cursor:pointer;width:100%}.cx h2{font-size:1.45rem}.cn{color:var(--mute);margin:26px 0 0}.cx [hidden]{display:none}</style>
 <div class="cx">
 <form id="cf" novalidate>
 <label for="cn">Your name</label><input id="cn" name="name" autocomplete="name" maxlength="80" required>
 <label for="ce">Email you paid with</label><input id="ce" name="email" type="email" autocomplete="email" maxlength="160" required>
 <label for="cp">What do you want to cancel?</label><select id="cp" name="product" required><option value="">Choose</option><option value="books">The 5-book bundle</option><option value="mock">Mock bank</option><option value="complete">Complete</option><option value="elite">Elite</option><option value="private">Private</option></select>
+<label for="cr">What went wrong? <small>(optional)</small></label><p class="hint" id="crh">It helps us improve. You can leave this empty.</p><textarea id="cr" name="reason" maxlength="600" aria-describedby="crh"></textarea>
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <p class="er" role="alert" id="er1"></p>
 <button class="btn" type="submit">Withdraw from contract here</button>
 </form>
 <div class="box" id="c2" hidden tabindex="-1"><h2>Is this right?</h2><p>You are telling us that you want to cancel this purchase (withdraw from the contract).</p>
-<dl><dt>Name</dt><dd id="vn"></dd><dt>Email you paid with</dt><dd id="ve"></dd><dt>Purchase</dt><dd id="vp"></dd></dl>
+<dl><dt>Name</dt><dd id="vn"></dd><dt>Email you paid with</dt><dd id="ve"></dd><dt>Purchase</dt><dd id="vp"></dd><dt id="vrt">What went wrong</dt><dd id="vr"></dd></dl>
 <p class="er" role="alert" id="er2"></p><button class="btn" id="ok" type="button">Confirm withdrawal</button><button class="bk3" id="bk" type="button">Go back and change something</button></div>
 <div class="box" id="c3" hidden tabindex="-1"><h2>We received your request</h2><p id="v3"></p><p>Next, we check your order and reply by email. If a refund is due, we send it within 14 days to the card or account you paid with.</p><p style="margin:0">Did not get the email? Look in your spam folder, or write to <a href="mailto:imatsensei1@gmail.com">imatsensei1@gmail.com</a>.</p></div>
 <p class="cn"><b>What happens then?</b> Your access ends and we refund you as our <a href="../terms/#refunds">refund policy</a> says. After 14 days we can still help if something is wrong with what you bought.</p>
@@ -175,7 +176,7 @@ function show(n){['cf','c2','c3'].forEach(function(i){$(i).hidden=i!==n});if(n!=
 f.addEventListener('submit',function(e){e.preventDefault();var n=f.name.value.trim(),m=f.email.value.trim(),p=f.product;$('er1').textContent='';
 function no(t,x){$('er1').textContent=t;x.focus()}
 if(n.length<2)return no('Please write your name.',f.elements.name);if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m))return no('Please check the email address.',f.email);if(!p.value)return no('Please choose what you want to cancel.',p);
-d={name:n,email:m,product:p.value,website:f.website.value};$('vn').textContent=n;$('ve').textContent=m;$('vp').textContent=p.options[p.selectedIndex].text;$('er2').textContent='';show('c2')});
+d={name:n,email:m,product:p.value,reason:f.reason.value.trim(),website:f.website.value};$('vr').textContent=d.reason;$('vr').hidden=$('vrt').hidden=!d.reason;$('vn').textContent=n;$('ve').textContent=m;$('vp').textContent=p.options[p.selectedIndex].text;$('er2').textContent='';show('c2')});
 $('bk').onclick=function(){show('cf');f.elements.name.focus()};
 $('ok').onclick=function(){var b=this;b.disabled=true;b.textContent='Sending...';$('er2').textContent='';
 fetch('https://qslsmkwjtwvjjaeclahy.supabase.co/functions/v1/cancel-request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json().then(function(j){return{r:r,j:j}})}).then(function(x){if(!x.r.ok)throw x.j;
@@ -211,5 +212,5 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList
 function s(){h.classList.toggle('solid',scrollY>40||n.classList.contains('open'))}addEventListener('scroll',s,{passive:true});s();document.getElementById('yr').textContent=new Date().getFullYear();
 var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12}):null;
 [].forEach.call(document.querySelectorAll('.rv'),function(el){io?io.observe(el):el.classList.add('in')})}</script>
-<script defer src="../assets/count.js?v=3"></script><script defer src="../assets/help.js?v=7"></script></body>
+<script defer src="../assets/count.js?v=3"></script><script defer src="../assets/help.js?v=8"></script></body>
 </html>
