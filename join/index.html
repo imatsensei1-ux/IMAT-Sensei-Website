@@ -13,14 +13,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --navy:#0b1d3a;--navy2:#123068;--blue:#2457f5;--blue-d:#1a3fc0;--gold:#d4a94e;
---bg:light-dark(#ffffff,#081429);--paper:light-dark(#f3f6fc,#0d1d3b);--card:light-dark(#ffffff,#10234a);--ink:light-dark(#0e1a33,#e9eefb);--mute:light-dark(#4d5d7a,#a9b8d6);
---line:light-dark(#dbe3f0,#223761);--sky:light-dark(#e7eeff,#18305e);--link:light-dark(#2457f5,#8fb0ff);--ok:#14a46c;--bad:#e5484d;--mid:#e09b00;
+--bg:#ffffff;--paper:#f3f6fc;--card:#ffffff;--ink:#0e1a33;--mute:#4d5d7a;
+--line:#dbe3f0;--sky:#e7eeff;--link:#2457f5;--ok:#14a46c;--bad:#e5484d;--mid:#e09b00;
 --hd:"Sora",system-ui,sans-serif;--bd:"Plus Jakarta Sans",system-ui,sans-serif;--r:18px;--shadow:0 1px 2px #0b1d3a14,0 12px 32px -12px #0b1d3a30}
+/* older phones do not know light-dark(): they keep the light colours above */
+@supports (color:light-dark(#fff,#000)){:root{color-scheme:light dark;--bg:light-dark(#ffffff,#081429);--paper:light-dark(#f3f6fc,#0d1d3b);--card:light-dark(#ffffff,#10234a);--ink:light-dark(#0e1a33,#e9eefb);--mute:light-dark(#4d5d7a,#a9b8d6);--line:light-dark(#dbe3f0,#223761);--sky:light-dark(#e7eeff,#18305e);--link:light-dark(#2457f5,#8fb0ff)}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{position:relative;margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--bd);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{position:relative;margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--bd);overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4{font-family:var(--hd);line-height:1.1;margin:0 0 .5em;letter-spacing:-.02em}
 h1{font-size:clamp(2.3rem,5.2vw,3.9rem);font-weight:800}h2{font-size:clamp(1.8rem,3.6vw,2.7rem);font-weight:700}h3{font-size:1.18rem;font-weight:700;letter-spacing:-.01em}
 p{margin:0 0 1em}a{color:var(--link)}img{max-width:100%}
