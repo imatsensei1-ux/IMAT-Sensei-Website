@@ -1,4 +1,4 @@
-import { $, $$, esc, store, say, plural, planApi } from './core.js?v=r01janf';
+import { $, $$, esc, store, say, plural, planApi } from './core.js?v=r01jang';
 /* The week-by-week plan. Only students with access get the chapter notes (N) from the server, and without them there are no weeks. */
 export function fillWeeks(RM, p, N) {
   const { ORDER, CH, SUB, sum, join, add } = RM, NOTE = N.n, DRILL = N.d, PAPER = N.p, { a, wk, W, L, P, avail, ch, days, per, mins, slots } = p, fin = W - avail;
@@ -128,8 +128,8 @@ const low = t => t.replace(/^([A-Z])(?=[a-z])/, x => x.toLowerCase()), sh = n =>
 const LR = 'Logical Reasoning', GK = 'General Knowledge', RS = 'Reading Skills', gm = ['Geometry & Trigonometry'], em = ['Electricity & Magnetism'], we = ['Work, Energy & Momentum'];
 const BANK = {
   bio: ['Chemistry of Life', 'Cell Structure & Organelles', 'Viruses & Bacteria', 'Cell Membrane & Transport', 'Enzymes & Biological Reactions', 'Cellular Respiration', 'Photosynthesis', 'DNA Replication', 'DNA, RNA & Protein Synthesis', 'Cell Division', 'Genetics & Inheritance', ['Evolution', 'Biotechnology'], 'Tissues', 'Musculoskeletal System', 'Circulation & Gas Exchange', 'Nervous System', 'Endocrine System', 'Digestive System', 'Excretory System & Homeostasis', 'Immune System', 'Reproductive System'].map(c => ['Biology', [].concat(c)]),
-  chem: [null, 'Atomic Structure', 'Periodic Table', 'Chemical Bonds', 'Chemical Bonds', 'Inorganic Chemistry', 'Reactions & Stoichiometry', 'Ideal Gas Laws', 'Solutions & Concentration', 'Equilibria & Kinetics', 'Equilibria & Kinetics', 'Acids & Bases', 'Redox Reactions', 'Organic Chemistry', 'Organic Chemistry'].map(c => c && ['Chemistry', [c]]).concat([['Biology', ['Chemistry of Life']]]),
-  phys: [null, ['Kinematics'], ["Forces & Newton's Laws"], ['Kinematics', "Forces & Newton's Laws"], we, we, ["Forces & Newton's Laws"], ['Oscillations & Waves'], ['Fluid Mechanics'], ['Thermodynamics'], ['Thermodynamics'], em, em, em].map(c => c && ['Physics', c]),
+  chem: ['Matter & Mixtures', 'Atomic Structure', 'Periodic Table', 'Chemical Bonds', 'Chemical Bonds', 'Inorganic Chemistry', 'Reactions & Stoichiometry', 'Ideal Gas Laws', 'Solutions & Concentration', 'Equilibria & Kinetics', 'Equilibria & Kinetics', 'Acids & Bases', 'Redox Reactions', 'Organic Chemistry', 'Organic Chemistry'].map(c => c && ['Chemistry', [c]]).concat([['Biology', ['Chemistry of Life']]]),
+  phys: [['Units & Vectors'], ['Kinematics'], ["Forces & Newton's Laws"], ['Kinematics', "Forces & Newton's Laws"], we, we, ["Forces & Newton's Laws"], ['Oscillations & Waves'], ['Fluid Mechanics'], ['Thermodynamics'], ['Thermodynamics'], em, em, em].map(c => c && ['Physics', c]),
   math: [['Sets & Sequences'], null, ['Exponents & Logarithms'], ['Exponents & Logarithms'], ['Algebra & Equations'], ['Algebra & Equations'], ['Algebra & Equations'], ['Functions & Graphs'], gm, gm, gm, gm, gm, ['Probability & Statistics'], ['Probability & Statistics']].map(c => c && ['Mathematics', c]),
   logic: [[RS, ['General texts', 'Science texts']], [LR, ['Verbal Reasoning']], [LR, ['Problem Solving']], [LR, ['Problem Solving']], [LR, ['Verbal Reasoning']], [LR, ['Data Interpretation']], [GK, ['Politics & Institutions']], [GK, ['History & Culture']], [RS, ['Arguments']], [LR, ['Spatial Reasoning']], [GK, ['Science & Technology', 'Geography']]]
 };

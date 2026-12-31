@@ -1,5 +1,5 @@
-import { $, $$, esc, num, plural, day, ago, clock, mins, store, auth, mb, lectures, lectureVideo, label, figure, say, sheet, theme, line, bars, fill, inDays, resetPages, peek } from './core.js?v=r01janf';
-import { PlanPage, planCard, forgetPlan } from './plan.js?v=r01janf';
+import { $, $$, esc, num, plural, day, ago, clock, mins, store, auth, mb, lectures, lectureVideo, label, figure, say, sheet, theme, line, bars, fill, inDays, resetPages, peek } from './core.js?v=r01jang';
+import { PlanPage, planCard, forgetPlan } from './plan.js?v=r01jang';
 // Stops a smooth scroll that is still running, then goes to the top.
 const toTop = b => { b.style.overflowY = 'hidden'; b.scrollTop = 0; requestAnimationFrame(() => { b.style.overflowY = ''; b.scrollTop = 0; }); };
 const root = $('#root'), IMG = '../assets/img/', L = 'ABCDE';
@@ -10,7 +10,7 @@ let PAGES = ALL; /* set after login: Lectures only for Complete, Elite, Private 
 const ORDER = ['Biology', 'Chemistry', 'Physics', 'Mathematics', 'Logical Reasoning', 'Reading Skills', 'General Knowledge'];
 const WEIGHT = { Biology: 23, Chemistry: 15, Physics: 7, Mathematics: 6, 'Logical Reasoning': 5, 'Reading Skills': 3, 'General Knowledge': 1 };
 const CHAPTERS = ['Chemistry of Life', 'Cell Structure & Organelles', 'Cell Membrane & Transport', 'Enzymes & Biological Reactions', 'Cellular Respiration', 'Photosynthesis', 'Cell Division', 'DNA Replication', 'DNA, RNA & Protein Synthesis', 'Genetics & Inheritance', 'Biotechnology', 'Evolution', 'Viruses & Bacteria', 'Tissues', 'Musculoskeletal System', 'Nervous System', 'Endocrine System', 'Circulation & Gas Exchange', 'Immune System', 'Digestive System', 'Excretory System & Homeostasis', 'Reproductive System',
-  'Atomic Structure', 'Periodic Table', 'Chemical Bonds', 'Inorganic Chemistry', 'Reactions & Stoichiometry', 'Ideal Gas Laws', 'Solutions & Concentration', 'Equilibria & Kinetics', 'Acids & Bases', 'Redox Reactions', 'Organic Chemistry', 'Kinematics', "Forces & Newton's Laws", 'Work, Energy & Momentum', 'Fluid Mechanics', 'Thermodynamics', 'Oscillations & Waves', 'Electricity & Magnetism',
+  'Matter & Mixtures', 'Atomic Structure', 'Periodic Table', 'Chemical Bonds', 'Inorganic Chemistry', 'Reactions & Stoichiometry', 'Ideal Gas Laws', 'Solutions & Concentration', 'Equilibria & Kinetics', 'Acids & Bases', 'Redox Reactions', 'Organic Chemistry', 'Units & Vectors', 'Kinematics', "Forces & Newton's Laws", 'Work, Energy & Momentum', 'Fluid Mechanics', 'Thermodynamics', 'Oscillations & Waves', 'Electricity & Magnetism',
   'Sets & Sequences', 'Algebra & Equations', 'Functions & Graphs', 'Exponents & Logarithms', 'Geometry & Trigonometry', 'Probability & Statistics', 'Verbal Reasoning', 'Problem Solving', 'Numerical Patterns', 'Data Interpretation', 'Spatial Reasoning', 'General texts', 'Science texts', 'Arguments'];
 const place = c => { const i = CHAPTERS.indexOf(c); return i < 0 ? 999 : i; }, inOrder = c => (c.chapters.sort((a, b) => place(a.c) - place(b.c)), c); /* syllabus order */
 const LEVEL = { easy: 'Easy', exam: 'Exam level', hard: 'Hard' };
