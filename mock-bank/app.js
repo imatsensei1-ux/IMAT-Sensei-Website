@@ -102,6 +102,7 @@ async function Lectures(m) {
     const from = back; back = null; m.innerHTML = `${from ? '<button class="btn sm" id="bq" style="margin-bottom:12px">← Back to my questions</button><br>' : ''}<button class="link lback" id="lb">← All lectures</button><h1 class="vh">${esc(l.t)}</h1>
       <div class="vid" id="vd"><div class="load">Loading the video…</div></div>
       <div class="row vrow"><button class="btn o" id="vf">Full screen</button><button class="btn${l.done ? ' o' : ''}" id="vk"></button>${next ? '<button class="btn o" id="vn">Next lecture</button>' : ''}</div>
+      ${l.p?.length ? `<details class="card vparts" open><summary>Jump to a topic</summary><ol>${l.p.map(([t, n]) => `<li><button data-t="${+t}"><span>${clock(t)}</span>${esc(n)}</button></li>`).join('')}</ol></details>` : ''}
       ${l.note ? `<section class="card" style="margin:16px 0;border-color:var(--gold)"><h2>Note for this lecture</h2><p style="margin-top:4px;white-space:pre-line">${esc(l.note)}</p></section>` : ''}
       ${l.c?.length ? `<section class="card" style="margin:16px 0"><h2>Now try it yourself</h2><p class="mute" style="margin:4px 0 14px">Ten questions straight after a lecture help it stay in your memory.</p><div class="row">${l.c.map(c => `<button class="btn" data-c="${esc(c)}">10 questions: ${esc(c)}</button>`).join('')}</div></section>` : ''}
       <p class="small mute">This video is for your account only, so your email address is shown on it.</p>`;
@@ -110,6 +111,8 @@ async function Lectures(m) {
     const wide = on => { box.classList.toggle('wide', on); document.body.classList.toggle('noscroll', on); };
     $('#lb').onclick = () => { wide(false); draw(); scrollTo(0, 0); };
     if (next) $('#vn').onclick = () => watch(next); if (from) $('#bq').onclick = e => busy(e.target, () => resume(from)); $$('[data-c]', m).forEach(b => b.onclick = () => busy(b, () => drillFor(l, b.dataset.c)));
+    /* Bunny's player listens to player.js messages: jump to that second and play */
+    $$('[data-t]', m).forEach(b => b.onclick = () => { const w = $('iframe', box)?.contentWindow; if (!w) return; const say = (method, value) => w.postMessage(JSON.stringify({ context: 'player.js', version: '0.0.11', method, value }), 'https://player.mediadelivery.net'); say('setCurrentTime', +b.dataset.t); say('play'); $$('[data-t]', m).forEach(x => x.toggleAttribute('aria-current', x === b)); box.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
     k.onclick = async () => { k.disabled = true; try { await lectures({ done: l.id, undo: !!l.done }); l.done = !l.done; mark(); } catch (e) { oops(e); } k.disabled = false; };
     /* full screen keeps the email on the video, so it is our own button; iPhones can't do it for a page part, so the box fills the page there */
     $('#vf').onclick = () => { if (box.requestFullscreen) box.requestFullscreen().catch(() => wide(true)); else wide(true); };
