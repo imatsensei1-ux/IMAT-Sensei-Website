@@ -21,4 +21,5 @@
     if (/wa\.me|whatsapp\.com/.test(h)) ISStep('wa'); else if (/whop\.com|gumroad\.com/.test(h)) ISStep('buy');
     if (a.hasAttribute('data-next-dx')) ISStep('next');
   }, true);
+  document.addEventListener('submit', function (e) { if (/whop\.com/.test(e.target.action || '')) ISStep('buy'); }, true);
 })();
