@@ -1,10 +1,11 @@
-import { $, $$, esc, num, plural, day, ago, clock, mins, store, auth, mb, lectures, lectureVideo, label, figure, say, sheet, theme, line, bars, fill, inDays, resetPages, peek } from './core.js?v=r01jan';
+import { $, $$, esc, num, plural, day, ago, clock, mins, store, auth, mb, lectures, lectureVideo, label, figure, say, sheet, theme, line, bars, fill, inDays, resetPages, peek } from './core.js?v=r01jane';
+import { PlanPage, planCard, forgetPlan } from './plan.js?v=r01jane';
 // Stops a smooth scroll that is still running, then goes to the top.
 const toTop = b => { b.style.overflowY = 'hidden'; b.scrollTop = 0; requestAnimationFrame(() => { b.style.overflowY = ''; b.scrollTop = 0; }); };
 const root = $('#root'), IMG = '../assets/img/', L = 'ABCDE';
-const I = { home: 'M3 11.5 12 4l9 7.5M5.5 10v10h13V10', practice: 'M4 5h11v14H4zM15 8h5v11h-5M7 9h5M7 13h5', mocks: 'M12 21a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17zM12 8v5l3 2M9.5 2h5', mistakes: 'M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM9 9l6 6M15 9l-6 6', progress: 'M4 20V4M4 20h16M8 16l4-5 3 3 5-7', lectures: 'M3 5h18v14H3zM10 9l5 3-5 3z' };
+const I = { home: 'M3 11.5 12 4l9 7.5M5.5 10v10h13V10', practice: 'M4 5h11v14H4zM15 8h5v11h-5M7 9h5M7 13h5', mocks: 'M12 21a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17zM12 8v5l3 2M9.5 2h5', mistakes: 'M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM9 9l6 6M15 9l-6 6', progress: 'M4 20V4M4 20h16M8 16l4-5 3 3 5-7', lectures: 'M3 5h18v14H3zM10 9l5 3-5 3z', plan: 'M4 6h16v14H4zM4 10.5h16M8.5 3v4M15.5 3v4M8.5 15.3l2.3 2.2 4.7-4.5' };
 const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${I[k]}"/></svg>`;
-const ALL = [['home', 'Home'], ['lectures', 'Lectures'], ['practice', 'Practice'], ['mocks', 'Mocks'], ['mistakes', 'Mistakes'], ['progress', 'Progress']];
+const ALL = [['home', 'Home'], ['plan', 'Plan'], ['lectures', 'Lectures'], ['practice', 'Practice'], ['mocks', 'Mocks'], ['mistakes', 'Mistakes'], ['progress', 'Progress']];
 let PAGES = ALL; /* set after login: Lectures only for Complete, Elite, Private and staff */
 const ORDER = ['Biology', 'Chemistry', 'Physics', 'Mathematics', 'Logical Reasoning', 'Reading Skills', 'General Knowledge'];
 const WEIGHT = { Biology: 23, Chemistry: 15, Physics: 7, Mathematics: 6, 'Logical Reasoning': 5, 'Reading Skills': 3, 'General Knowledge': 1 };
@@ -62,7 +63,7 @@ async function boot() {
   if (me.state !== 'active') return wall(me.state);
   PAGES = ALL.filter(p => p[0] !== 'lectures' || me.staff || ['complete', 'elite', 'private'].includes(me.program));
   root.innerHTML = `<div id="app"><div class="topm"><a class="brand" href="#home"><img src="${IMG}logo.png" alt="">IMAT Sensei</a><button data-me>Account</button></div><nav class="side" aria-label="Main"><a class="brand" href="#home"><img src="${IMG}logo.png" alt="">IMAT Sensei</a>${PAGES.map(([k, n]) => `<a class="nav" href="#${k}">${icon(k)}${n}${k === 'mistakes' ? '<span class="badge" id="due" hidden></span>' : ''}</a>`).join('')}<button class="me" data-me><span>${esc(me.name)}</span></button></nav><main id="m"></main></div>`;
-  $$('[data-me]').forEach(b => b.onclick = account); LEC = null; loadLec(); route();
+  $$('[data-me]').forEach(b => b.onclick = account); LEC = null; forgetPlan(); loadLec(); route();
 }
 function account() {
   const d = sheet(`<h2>${esc(me.name)}</h2><p class="mute">${esc(me.email)}</p>${me.ends_on ? `<p class="mute">Access until ${day(me.ends_on, { day: 'numeric', month: 'long', year: 'numeric' })}</p>` : ''}<div class="stack"><div><button class="btn o" id="tg">Change my target and daily goal</button></div><div><b>Appearance</b><div class="seg" style="margin-top:8px">${[['', 'Same as device'], ['light', 'Light'], ['dark', 'Dark']].map(([v, n]) => `<button data-t="${v}" aria-pressed="${(theme() || '') === v}">${n}</button>`).join('')}</div></div><form id="np" class="row"><input class="in" style="flex:1 1 200px;width:auto" type="password" minlength="8" autocomplete="new-password" placeholder="New password" aria-label="New password" required><button class="btn o">Change</button></form><div class="row sp">${me.staff ? '<a class="btn o" href="admin/">Admin page</a>' : ''}<button class="btn o" id="so">Log out</button><button class="btn" data-close>Close</button></div></div>`);
@@ -77,9 +78,15 @@ async function route() {
   if (!me || me.state !== 'active') return; const k = PAGES.some(p => p[0] === location.hash.slice(1)) ? location.hash.slice(1) : 'home';
   document.body.classList.remove('noscroll');
   $$('.side a.nav').forEach(a => a.getAttribute('href') === '#' + k ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  const m = $('#m'); if (!m) return; seq++; m.innerHTML = '<div class="load">Loading…</div>'; try { await ({ home: Home, lectures: Lectures, practice: Practice, mocks: Mocks, mistakes: Mistakes, progress: Progress })[k](m); scrollTo(0, 0); } catch (e) { if (e.stale) return; m.innerHTML = `<div class="empty"><p>${esc(ERR[e.code] || 'This page didn’t load.')}</p><p style="margin-top:14px"><button class="btn" id="rt">Try again</button></p></div>`; $('#rt').onclick = route; if (!ERR[e.code]) oops(e); }
+  const m = $('#m'); if (!m) return; seq++; m.onclick = m.onchange = null; m.innerHTML = '<div class="load">Loading…</div>'; try { await ({ home: Home, plan: Plan, lectures: Lectures, practice: Practice, mocks: Mocks, mistakes: Mistakes, progress: Progress })[k](m); scrollTo(0, 0); } catch (e) { if (e.stale) return; m.innerHTML = `<div class="empty"><p>${esc(ERR[e.code] || 'This page didn’t load.')}</p><p style="margin-top:14px"><button class="btn" id="rt">Try again</button></p></div>`; $('#rt').onclick = route; if (!ERR[e.code]) oops(e); }
 }
 addEventListener('hashchange', route);
+
+/* ---------- the week-by-week plan: plan.js ---------- */
+async function Plan(m) {
+  const s = seq; await Promise.all([loadLec(), home || get('home').then(h => home = h)]);
+  await PlanPage(m, { here: () => s === seq && m.isConnected, goal: home.goal || {}, IMG, lecs: lecsOf, openLec, begin, busy, oops });
+}
 
 /* ---------- lectures ---------- */
 let subj = null;
@@ -159,7 +166,7 @@ function Welcome(m) {
   const lec = PAGES.some(p => p[0] === 'lectures');
   m.innerHTML = `<section class="hero"><div><h2>Welcome, ${esc(me.name.split(' ')[0])}. Let’s set your target.</h2><p style="margin-bottom:0">Three quick choices, then ten short questions. In about ten minutes you’ll know which chapter to start with.</p></div><img src="${IMG}panda-wave.webp" alt=""></section>
   <section class="card" style="margin-top:18px" id="wf">${goalForm({})}<div class="row" style="margin-top:22px"><button class="btn" id="ws">Save and start my 10 questions</button><button class="link" id="wk">Look around first</button></div></section>
-  <h2 style="margin:28px 0 12px">What is waiting for you</h2><div class="tiles">${[lec ? ['lectures', 'Video lectures', 'Each lecture has its own practice questions.'] : null, ['practice', `${num(cat.chapters.reduce((a, c) => a + c.n, 0))} practice questions`, 'You see why every answer is right or wrong.'], ['mocks', `${(cat.mocks || []).length} full mocks`, '60 questions in 100 minutes, like the real paper.'], ['mistakes', 'Your mistake book', 'It brings back what you missed until you know it.']].filter(Boolean).map(([k, a, b]) => `<a class="card tile" href="#${k}">${icon(k)}<b>${a}</b><span class="mute small">${b}</span></a>`).join('')}</div>`;
+  <h2 style="margin:28px 0 12px">What is waiting for you</h2><div class="tiles">${[['plan', 'Your week-by-week plan', 'Every week and day until the exam, in the right order.'], lec ? ['lectures', 'Video lectures', 'Each lecture has its own practice questions.'] : null, ['practice', `${num(cat.chapters.reduce((a, c) => a + c.n, 0))} practice questions`, 'You see why every answer is right or wrong.'], ['mocks', `${(cat.mocks || []).length} full mocks`, '60 questions in 100 minutes, like the real paper.'], ['mistakes', 'Your mistake book', 'It brings back what you missed until you know it.']].filter(Boolean).map(([k, a, b]) => `<a class="card tile" href="#${k}">${icon(k)}<b>${a}</b><span class="mute small">${b}</span></a>`).join('')}</div>`;
   const save = goalWire($('#wf'), {});
   $('#ws').onclick = e => busy(e.target, async () => { await save(); await begin({ kind: 'practice', check: 'true' }); });
   $('#wk').onclick = e => busy(e.target, async () => { await save(); route(); });
@@ -184,11 +191,12 @@ async function Home(m) {
   <div class="stats"><section class="card st">${ring(n, g.daily)}<div><b class="v">${n} of ${g.daily}</b><span class="mute small">questions today</span></div></section>
   <section class="card st"><svg class="fire${home.streak ? '' : ' dim'}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 1.5c.6 4-4.900 6-6.300 10.300C4.800 16.400 7.700 22.500 12 22.500s7.700-3.600 7.300-8.300c-.2-2.600-1.500-4.300-2.600-5.900-.3 1.400-.9 2.300-1.900 2.900.4-3.700-.4-7.200-2.300-9.700z"/><path class="in" d="M12.200 12.500c.2 2-2.600 2.800-2.600 5.700 0 1.900 1.200 3.200 2.600 3.200s2.700-1.300 2.700-3.100c0-2.300-1.600-3.700-2.700-5.800z"/></svg><div><b class="v">${plural(home.streak || 0, 'day')}</b><span class="mute small">in a row</span><span class="wk" aria-hidden="true">${w.a.map(d => `<i class="${d.n ? 'on' : ''}">${new Date(d.d + 'T12:00').toLocaleDateString('en-GB', { weekday: 'narrow' })}</i>`).join('')}</span></div></section>
   ${left > 0 ? `<section class="card st"><span class="cal" aria-hidden="true">${icon('mocks')}</span><div><b class="v">${plural(left, 'day')}</b><span class="mute small">${home.exam.sure ? `to IMAT ${home.exam.on.slice(0, 4)}` : `to be ready for IMAT ${home.exam.on.slice(0, 4)}, by ${day(home.exam.on, { day: 'numeric', month: 'long' })}. The official date comes later.`}</span></div></section>` : ''}</div>
+  <div id="pwk"></div>
   <div class="two"><section class="card"><div class="row sp"><h2>Your way to ${g.target}</h2><button class="link small" id="tg">Change target</button></div>${road(p, g, sb)}</section>
   <section class="card"><h2>Your week</h2><p style="margin-top:8px">${weekLine(w)}</p>${home.gain ? `<p class="good" style="margin-top:10px"><b>${esc(home.gain.c)}:</b> ${home.gain.was}% before, ${home.gain.now}% now.</p>` : ''}${bars(home.week)}<p class="small mute" style="margin-top:12px">Last 14 days. ${plural(home.total.n, 'question')} so far, ${mins(home.total.ms)} of practice.</p></section></div>
   <section class="card" style="margin-top:18px"><div class="row sp"><h2>Your chapters</h2><a class="link small" href="#practice">See all</a></div>${levelBar(L5)}<p class="mute small">${at(3) + at(4) ? `${plural(at(3) + at(4), 'chapter')} strong or mastered.` : 'Answer 10 questions in a chapter and get half of them right to reach Building.'}</p>
   <div style="margin-top:14px">${sb.map(s => `<div class="subj"><span>${esc(s.s)}</span><div class="bar" role="img" aria-label="${s.seen ? Math.round(100 * s.ok / s.seen) + '% right' : 'not started'}"><i style="width:${s.seen ? 100 * s.ok / s.seen : 0}%"></i></div><b>${s.seen ? Math.round(100 * s.ok / s.seen) + '%' : '–'}</b></div>`).join('')}</div><p class="small mute" style="margin-top:8px">Share of questions you answered right the last time you saw them.</p></section>`;
-  $('#go').onclick = e => busy(e.target, async () => t.go()); $('#tg').onclick = goalSheet;
+  $('#go').onclick = e => busy(e.target, async () => t.go()); $('#tg').onclick = goalSheet; planCard($('#pwk'));
 }
 const levelBar = v => { const c = [4, 3, 2, 1, 0].map(k => [k, v.filter(l => l === k).length]); return `<div class="lvb" aria-hidden="true">${c.filter(x => x[1]).map(([k, n]) => `<i class="b${k}" style="flex:${n}"></i>`).join('')}</div><div class="lvk">${c.map(([k, n]) => `<span><i class="b${k}"></i>${LV[k]} <b>${n}</b></span>`).join('')}</div>`; };
 

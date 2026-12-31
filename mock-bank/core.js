@@ -55,6 +55,7 @@ export const label = () => { const u = navigator.userAgent, o = /iPhone|iPad/.ex
 export const mb = async (a, p = {}) => { await fresh(); return call('/rest/v1/rpc/mb', { a, d: device(), p }); };
 export const lectureVideo = async l => { await fresh(); return call('/functions/v1/lecture-video', { d: device(), l }); };
 export const lectures = async (p = {}) => { await fresh(); return call('/rest/v1/rpc/mb_lectures', { d: device(), ...p }); };
+export const planApi = async p => { await fresh(); return call('/rest/v1/rpc/mb_plan', { d: device(), p }); };
 export const admin = async (a, p = {}) => { await fresh(); return call('/rest/v1/rpc/mb_admin', { a, p }); };
 export const sales = async (a, p = {}) => { await fresh(); return call('/rest/v1/rpc/mb_sales', { a, p }); };
 
