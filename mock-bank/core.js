@@ -69,10 +69,10 @@ export const theme = v => { if (v !== undefined) store.set('theme', v); const t 
 theme();
 // small line/bar charts drawn as SVG
 export function line(pts, { max, min = 0, h = 190, marks = [], unit = '' }) {
-  const w = 640, l = 34, b = 26, t = 12, x = i => l + (w - l - 14) * (pts.length > 1 ? i / (pts.length - 1) : .5), y = v => t + (h - t - b) * (1 - (v - min) / (max - min));
+  const w = Math.max(300, Math.min(640, innerWidth - 76)), l = 34, b = 26, t = 12, x = i => l + (w - l - 14) * (pts.length > 1 ? i / (pts.length - 1) : .5), y = v => t + (h - t - b) * (1 - (v - min) / (max - min));
   const g = [min, min + (max - min) / 2, max].map(v => `<line x1="${l}" x2="${w - 8}" y1="${y(v)}" y2="${y(v)}" class="grid"/><text x="${l - 7}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join('');
-  const m = marks.map(([v, n]) => `<line x1="${l}" x2="${w - 8}" y1="${y(v)}" y2="${y(v)}" class="mark"/><text x="${w - 8}" y="${y(v) - 6}" text-anchor="end" class="mk">${esc(n)}</text>`).join('');
-  return `<svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(pts.map(p => p.n + ' ' + p.v + unit).join(', '))}">${g}${m}<polyline points="${pts.map((p, i) => x(i) + ',' + y(p.v)).join(' ')}"/>${pts.map((p, i) => `<circle cx="${x(i)}" cy="${y(p.v)}" r="5"/><text x="${x(i)}" y="${y(p.v) - 11}" text-anchor="middle" class="val">${p.v}</text><text x="${x(i)}" y="${h - 6}" text-anchor="middle">${esc(p.n)}</text>`).join('')}</svg>`;
+  const m = marks.map(([v, n, c]) => `<line x1="${l}" x2="${w - 8}" y1="${y(v)}" y2="${y(v)}" class="mark ${c || ''}"/>`).join('');
+  return `<svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(pts.map(p => p.n + ' ' + p.v + unit).join(', '))}">${g}${m}<polyline points="${pts.map((p, i) => x(i) + ',' + y(p.v)).join(' ')}"/>${pts.map((p, i) => `<circle cx="${x(i)}" cy="${y(p.v)}" r="5"/><text x="${x(i)}" y="${y(p.v) - 11}" text-anchor="middle" class="val">${p.v}</text><text x="${x(i)}" y="${h - 6}" text-anchor="middle">${esc(p.n)}</text>`).join('')}</svg>${marks.length ? `<div class="lvk">${marks.map(([, n, c]) => `<span><i class="mkk ${c || ''}"></i>${esc(n)}</span>`).join('')}</div>` : ''}`;
 }
 /* days without practice still get a place on the chart */
 export const fill = (rows, n) => { const m = Object.fromEntries((rows || []).map(r => [r.d, r])); return Array.from({ length: n }, (_, i) => { const d = new Date(utc() - (n - 1 - i) * 864e5).toISOString().slice(0, 10); return m[d] || { d, n: 0, ok: 0 }; }); };
