@@ -102,7 +102,7 @@ async function Lectures(m) {
     const from = back; back = null; m.innerHTML = `${from ? '<button class="btn sm" id="bq" style="margin-bottom:12px">← Back to my questions</button><br>' : ''}<button class="link lback" id="lb">← All lectures</button><h1 class="vh">${esc(l.t)}</h1>
       <div class="vid" id="vd"><div class="load">Loading the video…</div></div>
       <div class="row vrow"><button class="btn o" id="vf">Full screen</button><button class="btn${l.done ? ' o' : ''}" id="vk"></button>${next ? '<button class="btn o" id="vn">Next lecture</button>' : ''}</div>
-      ${l.note ? `<section class="card" style="margin:16px 0;border-color:var(--gold)"><h2>Correction to this lecture</h2><p style="margin-top:4px;white-space:pre-line">${esc(l.note)}</p></section>` : ''}
+      ${l.note ? `<section class="card" style="margin:16px 0;border-color:var(--gold)"><h2>Note for this lecture</h2><p style="margin-top:4px;white-space:pre-line">${esc(l.note)}</p></section>` : ''}
       ${l.c?.length ? `<section class="card" style="margin:16px 0"><h2>Now try it yourself</h2><p class="mute" style="margin:4px 0 14px">Ten questions straight after a lecture help it stay in your memory.</p><div class="row">${l.c.map(c => `<button class="btn" data-c="${esc(c)}">10 questions: ${esc(c)}</button>`).join('')}</div></section>` : ''}
       <p class="small mute">This video is for your account only, so your email address is shown on it.</p>`;
     scrollTo(0, 0);
