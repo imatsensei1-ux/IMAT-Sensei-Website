@@ -343,7 +343,7 @@ function submit(){clearInterval(tick);S.done=true;save();stage(2,true);
     '<div class="dg-card"><h2 tabindex="-1" id="dg-l">Your report is ready</h2><p>You answered '+(R.c+R.w)+' of '+DX.length+' questions. Tell us where to send it.</p><div id="dglead"></div></div></div>';
   top();
   var bs={};SEC.forEach(function(s){var x=R.by[s[0]];if(x.n)bs[s[1]]=Math.round(x.r/x.n*100)});
-  ISLead.mount(document.getElementById('dglead'),{source:'diagnostic',emailHint:'your report is sent here',cta:'Send me my report',details:function(){return{test:'diagnostic-2027-v1',score:+R.raw.toFixed(1),correct:R.c,wrong:R.w,blank:R.b,estimate:Math.round(R.est),by_section:bs,minutes:R.mins,mode:S.mode,weakest:R.topics.slice(0,6),link:link()}},
+  ISLead.mount(document.getElementById('dglead'),{source:'diagnostic',emailHint:'your main one, the report is sent here',cta:'Send me my report',details:function(){return{test:'diagnostic-2027-v1',score:+R.raw.toFixed(1),correct:R.c,wrong:R.w,blank:R.b,estimate:Math.round(R.est),by_section:bs,minutes:R.mins,mode:S.mode,weakest:R.topics.slice(0,6),link:link()}},
     onDone:function(){try{sessionStorage.setItem('isDxLead','1')}catch(e){}window.ISStep&&ISStep('report');watchReport(R)}});
 }
 function waText(R,weak,yr){return 'Hello Yousaf, I finished the free diagnostic. My projected score is '+Math.round(R.est)+' out of 90 and my weakest section is '+weak+'. '+(yr?'I plan to sit the IMAT in 2027. ':'')+'Here is my report: '+link()}

@@ -849,7 +849,7 @@ function gate(){
   if(done||!window.ISLead){report();return}
   rep.innerHTML='<div class="rp"><button class="btn ghost sm" data-a="close" style="float:right">Close</button><div class="rp-h"><div class="rp-panda"><img src="'+document.querySelector('#sb .p-point').src+'" alt="Panda Sensei" width="130" height="157"></div><div><h2>Your report is ready</h2><p class="rp-say">You scored <b>'+R.sc+' out of '+(DX.length*1.5)+'</b>. Where should we send a copy? You will also get a free personalised roadmap for your IMAT year.</p></div></div><div id="dxlead" style="max-width:560px;margin:18px auto 0"></div></div>';
   if(!rep.open)rep.showModal();
-  ISLead.mount(document.getElementById('dxlead'),{source:'diagnostic',emailHint:'your report is sent here',cta:'Show my full report',details:function(){var b={};R.order.forEach(function(k){b[k]=Math.round(R.by[k].r/R.by[k].n*100)});return{score:+R.sc,correct:R.c,wrong:R.w,blank:R.b,estimate:Math.round(R.est.e),by_subject:b,minutes:R.mins}},onDone:function(){try{sessionStorage.setItem('isDxLead','1')}catch(e){}report()}});
+  ISLead.mount(document.getElementById('dxlead'),{source:'diagnostic',emailHint:'your main one, the report is sent here',cta:'Show my full report',details:function(){var b={};R.order.forEach(function(k){b[k]=Math.round(R.by[k].r/R.by[k].n*100)});return{score:+R.sc,correct:R.c,wrong:R.w,blank:R.b,estimate:Math.round(R.est.e),by_subject:b,minutes:R.mins}},onDone:function(){try{sessionStorage.setItem('isDxLead','1')}catch(e){}report()}});
 }
 function report(){
   var r=R,e=r.est,s=UNI.slice().sort(function(a,b){return b[1]-a[1]}),asc=s.slice().reverse(),E=e.e;
