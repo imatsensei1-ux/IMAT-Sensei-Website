@@ -49,39 +49,20 @@
   });
 
   /* the map: a study line and a paperwork line that meet at the exam */
-  function journey(p) {
-    var eu = p.a.ap === 'eu', w = p.wk, ad = RM.admin(p).filter(function (x) { return x.map; });
-    var study = p.stages.map(function (s, i) { return { t: s.t, d: range(w[s.f].from, w[s.f + s.n - 1].to), id: 'st' + (i + 1), n: i ? String(i + 1) : 'A' }; });
-    var end = [{ t: 'The IMAT', d: 'September ' + p.year, x: 1, id: 'papers' }, { t: eu ? 'National ranking' : 'Results', d: 'late October', id: 'papers' }, { t: eu ? 'Confirm your place' : 'Study visa', d: eu ? 'October, November' : p.year === 2027 ? 'by 31 October' : 'October, November', id: 'papers' }, { t: 'First day in ' + (p.goal.city || 'Italy'), d: 'autumn ' + p.year, n: 'Z' }];
-    return { study: study, papers: ad, end: end };
-  }
-  function wrap(t, n) { var o = [], l = ''; t.split(' ').forEach(function (x) { if ((l + ' ' + x).trim().length > n && l) { o.push(l); l = x; } else l = (l + ' ' + x).trim(); }); o.push(l); return o; }
-  function map(p) {
-    var j = journey(p), n = j.study.length, cols = n + j.end.length, W = 1160, g = (W - 110) / (cols - 1), x = function (i) { return 50 + g * i; }, y1 = 66, y2 = 214, xe = x(n), h = '';
-    function lab(cx, y, t, d, cls, up) { var L = wrap(t, Math.max(11, Math.floor(g / 9))), s = '', y0 = up ? y - 20 * (L.length - 1) - 20 : y; L.forEach(function (l, i) { s += '<text class="nm ' + cls + '" x="' + cx + '" y="' + (y0 + 20 * i) + '" text-anchor="middle">' + esc(l) + '</text>'; }); return s + '<text class="dt" x="' + cx + '" y="' + (y0 + 20 * L.length - 1) + '" text-anchor="middle">' + esc(d) + '</text>'; }
-    h += '<path d="M' + x(0) + ' ' + y1 + 'H' + xe + '" stroke="#4d7cff" stroke-width="10" fill="none"/><path d="M' + xe + ' ' + y1 + 'H' + x(cols - 1) + '" stroke="#fff" stroke-width="10" fill="none"/>';
-    var px = j.papers.length, g0 = 62, g1 = xe - g * .62, step = px > 1 ? (g1 - g0) / (px - 1) : 0;
-    h += '<path d="M' + (g0 - 30) + ' ' + y2 + 'H' + (xe - 46) + 'Q' + xe + ' ' + y2 + ' ' + xe + ' ' + (y2 - 46) + 'V' + y1 + '" stroke="#d4a94e" stroke-width="10" fill="none" stroke-linecap="round"/>';
-    j.papers.forEach(function (s, i) { var cx = g0 + step * i, L = wrap(s.map, Math.min(14, Math.max(11, Math.floor(step / 9)))); h += '<a href="#papers"><circle cx="' + cx + '" cy="' + y2 + '" r="11" fill="#0b1d3a" stroke="#d4a94e" stroke-width="6"/>'; L.forEach(function (l, k) { h += '<text class="nm gd" x="' + cx + '" y="' + (y2 + 38 + 20 * k) + '" text-anchor="middle">' + esc(l) + '</text>'; }); h += '<text class="dt" x="' + cx + '" y="' + (y2 + 37 + 20 * L.length) + '" text-anchor="middle">' + esc(s.md || s.m) + '</text></a>'; });
-    j.study.concat(j.end).forEach(function (s, i) {
-      var cx = x(i), z = s.n === 'Z', A = s.n === 'A', big = z || A || s.x;
-      h += (s.id ? '<a href="#' + s.id + '">' : '<g>') + '<circle cx="' + cx + '" cy="' + y1 + '" r="' + (big ? 25 : 19) + '" fill="' + (s.x ? '#4d7cff' : '#fff') + '" stroke="' + (s.x ? '#fff' : i < n ? '#4d7cff' : '#fff') + '" stroke-width="7"/>' + (s.n ? '<text x="' + cx + '" y="' + (y1 + 7) + '" text-anchor="middle" style="fill:#0b1d3a;font:800 ' + (big ? 22 : 18) + 'px var(--hd)">' + s.n + '</text>' : s.x ? '<text x="' + cx + '" y="' + (y1 + 5) + '" text-anchor="middle" style="font:800 13px var(--hd)">IMAT</text>' : '<circle cx="' + cx + '" cy="' + y1 + '" r="6" fill="#0b1d3a"/>');
-      h += (s.x ? '<text class="dt" x="' + cx + '" y="' + (y1 - 38) + '" text-anchor="middle">' + s.d + '</text>' : lab(cx, y1 + 52, s.t, s.d, '')) + (s.id ? '</a>' : '</g>');
-    });
-    return '<svg class="jmap" viewBox="0 0 ' + W + ' 310" role="img" aria-label="Map of the journey from the first study week to the first day at university">' + h + '</svg>';
-  }
-  function mapList(p) {
-    var j = journey(p), li = [], n = j.study.length, k = 0;
-    j.study.forEach(function (s, i) { li.push('<li><a href="#' + s.id + '"><i>' + s.n + '</i><b>' + s.t + '</b><span>' + s.d + '</span></a></li>'); var upto = Math.round((i + 1) * j.papers.length / n); while (k < upto) { var q = j.papers[k++]; li.push('<li class="p"><a href="#papers"><i></i><b>' + q.map + '</b><span>' + q.m + '</span></a></li>'); } });
-    j.end.forEach(function (s) { li.push('<li class="' + (s.x ? 'x' : '') + '"><i>' + (s.n || (s.x ? '!' : '')) + '</i><b>' + esc(s.t) + '</b><span>' + s.d + '</span></li>'); });
-    return '<ol class="jlist">' + li.join('') + '</ol>';
-  }
+  var KEY2 = '<p class="key"><span>What you study</span><span class="g">What you send and sign</span></p>';
+  function link(id) { return '#' + id; }
+  /* an example above the questions, so everyone sees what they will get. It always starts next Monday */
+  (function () {
+    var e = RM.build({ ap: 'non_eu', start: RM.add(RM.monday(today), 7), hr: 15, lv: 0, st: { bio: 1, chem: 1, phys: 1, math: 1, logic: 1 }, busy: [], uni: 'turin', country: 'Pakistan' });
+    $('rmex').innerHTML = '<p class="exh"><b>An example: ' + RM.heading(e).replace('From', 'from') + '</b>' + e.W + ' weeks, 15 hours a week. Yours has your own dates.</p>' + RM.map(e) + RM.mapList(e) + '<button type="button" class="exm">See the whole example</button>' + KEY2;
+    $('rmex').querySelector('.exm').onclick = function () { $('rmex').className = 'all'; };
+  })();
 
   /* everything */
   function render(p, full) {
     var a = p.a, eu = a.ap === 'eu', from = a.country && !/^Other/.test(a.country) ? a.country : '', city = p.goal.city, w0 = p.wk[0], h = '';
     var name = ''; try { name = full ? (JSON.parse(localStorage.getItem('isLead') || '{}').name || '').split(' ')[0] : ''; } catch (e) {}
-    h += '<section class="jr" id="journey"><div class="wrap"><img class="pnd" src="' + B + 'assets/img/panda-point.webp" alt="" width="150" height="177"><h1>' + (from && from !== 'Italy' ? 'From ' + esc(from) + ' to medicine in ' + (city || 'Italy') : 'Your road to medicine in ' + (city || 'Italy')) + '</h1><p class="say">' + (name ? esc(name) + ', you' : 'You') + ' start on <b>Monday ' + long(p.start) + '</b>. You are ready by <b>' + long(p.ready, 1) + '</b>. Between the two lie <b>' + p.W + ' weeks</b>, about <b>' + p.hours + ' hours</b> of study and ' + ['', 'one stage', 'two stages', 'three stages', 'four stages', 'five stages'][p.stages.length] + '.</p>' + map(p) + mapList(p) + '<p class="key"><span>What you study</span><span class="g">What you send and sign</span></p></div></section>';
+    h += '<section class="jr" id="journey"><div class="wrap"><img class="pnd" src="' + B + 'assets/img/panda-point.webp" alt="" width="150" height="177"><h1>' + RM.heading(p) + '</h1><p class="say">' + (name ? esc(name) + ', you' : 'You') + ' start ' + RM.road(p) + '</p>' + RM.map(p, link) + RM.mapList(p, link) + KEY2 + '</div></section>';
     if (!full) {
       h += '<section class="sec alt" style="padding-top:56px"><div class="wrap"><div class="gt"><h2>This is the whole road. Now open it up.</h2><p>You get your first week, what to do in each stage, your application steps with dates, your target score and the chapters that really come up. Tell us where to send it, and it opens here right away.</p></div><div class="gate" id="rmlead"></div></div></section>';
       show(h); var weak = O.reduce(function (x, k) { return a.st[k] < a.st[x] ? k : x; }, 'bio');

@@ -1,4 +1,4 @@
-import { $, $$, esc, store, say, plural, planApi } from './core.js?v=r01jane';
+import { $, $$, esc, store, say, plural, planApi } from './core.js?v=r01janf';
 /* The week-by-week plan. Only students with access get the chapter notes (N) from the server, and without them there are no weeks. */
 export function fillWeeks(RM, p, N) {
   const { ORDER, CH, SUB, sum, join, add } = RM, NOTE = N.n, DRILL = N.d, PAPER = N.p, { a, wk, W, L, P, avail, ch, days, per, mins, slots } = p, fin = W - avail;
@@ -134,9 +134,10 @@ const BANK = {
   logic: [[RS, ['General texts', 'Science texts']], [LR, ['Verbal Reasoning']], [LR, ['Problem Solving']], [LR, ['Problem Solving']], [LR, ['Verbal Reasoning']], [LR, ['Data Interpretation']], [GK, ['Politics & Institutions']], [GK, ['History & Culture']], [RS, ['Arguments']], [LR, ['Spatial Reasoning']], [GK, ['Science & Technology', 'Geography']]]
 };
 BANK.math[1] = [LR, ['Data Interpretation']];
+const LANDS = ['Pakistan', 'India', 'Egypt', 'Algeria', 'Morocco', 'Tunisia', 'Nigeria', 'Bangladesh', 'Iran', 'Turkey', 'Saudi Arabia', 'United Arab Emirates', 'Sri Lanka', 'Nepal', 'Italy', 'Other EU country', 'Other'];
 let RM = null, D = null, p = null, at = null, loading = null;
 export const forgetPlan = () => { D = p = at = loading = null; };
-const script = () => window.RM ? Promise.resolve(window.RM) : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '../assets/roadmap.js?v=5'; s.onload = () => ok(window.RM); s.onerror = () => { s.remove(); no(Object.assign(new Error('offline'), { code: 'offline' })); }; document.head.append(s); });
+const script = () => window.RM ? Promise.resolve(window.RM) : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '../assets/roadmap.js?v=6'; s.onload = () => ok(window.RM); s.onerror = () => { s.remove(); no(Object.assign(new Error('offline'), { code: 'offline' })); }; document.head.append(s); });
 const take = r => { D = { notes: D?.notes || r.notes, code: r.code, done: r.done || {} }; const a = D.code && RM.decode('#' + D.code, today()); p = a ? fillWeeks(RM, RM.build(a), D.notes) : null; };
 const load = () => D ? Promise.resolve() : loading ||= Promise.all([script(), planApi({ notes: 1 })]).then(([m, r]) => { RM = m; take(r); }).finally(() => loading = null);
 const today = () => { const n = new Date(); return RM.day(n.getFullYear(), n.getMonth(), n.getDate()); };
@@ -157,7 +158,7 @@ const task = s => `<p><em class="k-${s.k}">${s.t}</em>${s.a}</p>`;
 export async function planCard(box) {
   try { await load(); } catch { return; }
   if (!box.isConnected) return;
-  if (!p) { box.innerHTML = `<section class="card pw-card"><div><h2>Get your week-by-week plan</h2><p class="mute">Answer five short questions. You get every week and every day until the exam, with the chapters in the right order.</p></div><a class="btn" href="#plan">Make my plan</a></section>`; return; }
+  if (!p) { box.innerHTML = `<section class="card pw-card"><div><h2>Get your week-by-week plan</h2><p class="mute">Answer six short questions. You get every week and every day until the exam, with the chapters in the right order.</p></div><a class="btn" href="#plan">Make my plan</a></section>`; return; }
   const w = nowWeek(), early = today() < w.from, d = !early && w.days?.find(x => x.d === (new Date().getDay() + 6) % 7);
   box.innerHTML = `<section class="card pw-card"><div><p class="mute small">${early ? `Your plan starts on Monday ${long(w.from)}` : `Week ${w.i + 1} of ${p.W} in your plan`}</p><h2>${title(w)[0]}</h2>${d ? `<div class="pw-day"><b>Today</b>${d.s.map(task).join('')}</div>` : `<p class="mute">${title(w)[1]}.</p>`}</div><a class="btn o" href="#plan">Open my plan</a></section>`;
 }
@@ -187,24 +188,40 @@ export async function PlanPage(m, c) {
   }
   const row = w => { const t = title(w), here = w === cur && started; return `<details class="pw-w${isOn(w) ? ' done' : ''}" data-i="${w.i}"><summary><span class="pw-n"><b>${w.i + 1}</b><span>${range(w.from, w.to)}</span></span><span class="pw-h">${here ? '<em>This week</em>' : ''}<strong>${t[0]}</strong><span>${t[1]}${w.light ? `. A light week, about ${Math.round(w.h)} hours` : ''}</span></span></summary><div class="pw-in"></div></details>`; };
   const pace = { tight: '<b>Your time is tight.</b> You read the chapters that have not come up yet only as a summary, and the hours go to the ones that come every year.', short: '<b>Your time is very short for this level.</b> The plan goes for the chapters with the most questions and gives the others a summary. Be honest with yourself about the target score.' }[p.pace];
-  m.innerHTML = `<h1>Your plan</h1><p class="lead">${started ? '' : `You start on Monday ${long(p.start)}. `}${p.W} weeks, about ${p.hours} hours, ready by ${long(p.ready, 1)}.</p>
-  <section class="card pw-top"><div class="row sp"><div class="pw-bar"><div class="bar"><i></i></div><p class="mute small" id="pwt"></p></div><div class="row"><button class="btn" id="pwn">${started ? 'Go to this week' : 'See the first week'}</button><button class="btn o" id="pwc">Change my answers</button></div></div>${pace ? `<p class="pw-pace">${pace}${p.better ? ` With ${p.better} hours a week you could study every chapter calmly.` : ''}</p>` : ''}</section>
-  ${p.stages.map((s, i) => { const ws = p.wk.slice(s.f, s.f + s.n); return `<details class="card pw-st"${ws.includes(cur) ? ' open' : ''}><summary><span class="pw-no">${i + 1}</span><span><strong>${s.t}</strong><small>${range(ws[0].from, ws[ws.length - 1].to)}, ${plural(s.n, 'week')}</small></span></summary><p>${s.goal}</p>${s.key === 'last' ? '' : `<p class="mute"><b>Move on when</b> ${s.done.replace('every chapter is ticked', 'every week here is ticked')}</p>`}${ws.map(row).join('')}</details>`; }).join('')}
+  const link = () => '#plan', eu = p.a.ap === 'eu', first = !cur.i, c1 = p.wk[0].type === 'learn' ? RM.CH.bio[0][0].toLowerCase() : '';
+  /* the five things of the first week: only until week 1 is over. The ticks stay on this device */
+  const TK = 'pwTodo:' + D.code; let td = {}; try { td = JSON.parse(localStorage.getItem(TK) || '{}'); } catch {}
+  const todo = [['Take the diagnostic', '30 questions in 50 minutes, before you study anything. It is your starting point, so a low score is useful. <a href="../diagnostic/" target="_blank" rel="noopener">Open the diagnostic</a>'],
+    ['Get a notebook and call it “Mistakes”', 'Write down every wrong answer: the question in short, the right answer, and why you missed it. You open it every Saturday until the exam.'],
+    [c1 ? `Start with ${c1}` : 'Open week 1', 'The chapters, the lecture and the questions are waiting in week 1. <a href="#plan" data-go="w0">Open week 1</a>'],
+    eu ? ['Write your list of universities', 'You can rank several, so start with the ones you really want. <a href="../universities/" target="_blank" rel="noopener">See all universities</a>'] : ['Check your passport and your 12 school years', 'If one of them is a problem, you want to know it now and not in July.'],
+    ['Put your study hours in your calendar', `${p.days.length} days a week, ${plural(p.per, 'part')} of about ${p.mins} minutes a day.`]];
+  m.innerHTML = `<section class="pw-map" id="pwmap"><img class="pnd" src="${IMG}panda-point.webp" alt="" width="130" height="153"><h1>${RM.heading(p)}</h1><p class="say">${started ? 'You started' : 'You start'} ${RM.road(p)}</p>
+  <div class="pw-top"><div class="row"><button class="btn" id="pwn">${started ? 'Go to this week' : 'See the first week'}</button><button class="btn o" id="pwc">Change my answers</button></div><div class="pw-bar"><div class="bar"><i></i></div><p class="small" id="pwt"></p></div></div>
+  ${RM.map(p, link, 980)}${RM.mapList(p, link)}<p class="key"><span>What you study</span><span class="g">What you send and sign</span></p></section>
+  ${pace ? `<p class="card pw-pace">${pace}${p.better ? ` With ${p.better} hours a week you could study every chapter calmly.` : ''}</p>` : ''}
+  ${first ? `<section class="card pw-first"><h2>Your first week</h2><p class="mute">Do not read the whole plan today. Do these five things, then come back.</p><ul>${todo.map((x, i) => `<li><input type="checkbox" id="td${i}" data-t="${i}"${td[i] ? ' checked' : ''}><div><label for="td${i}">${x[0]}</label><p class="mute">${x[1]}</p></div></li>`).join('')}</ul></section>` : ''}
+  <h2 class="pw-hd">Week by week</h2><p class="mute">Open a stage, then a week. Inside you find the chapters, the lecture, and something to do for every day.</p>
+  ${p.stages.map((s, i) => { const ws = p.wk.slice(s.f, s.f + s.n); return `<details class="card pw-st" id="st${i + 1}"${ws.includes(cur) ? ' open' : ''}><summary><span class="pw-no">${i + 1}</span><span><strong>${s.t}</strong><small>${range(ws[0].from, ws[ws.length - 1].to)}, ${plural(s.n, 'week')}</small></span></summary><p>${s.goal}</p>${s.key === 'last' ? '' : `<p class="mute"><b>Move on when</b> ${s.done.replace('every chapter is ticked', 'every week here is ticked')}</p>`}${ws.map(row).join('')}</details>`; }).join('')}
+  <section class="card pw-ad" id="papers"><h2>Your application, step by step</h2><p class="mute">${eu ? 'Less paper than for students from abroad, but the scholarship and the registration do not wait.' : 'Good students lose their place here every year, not in the exam. The full gold dots are the steps with a hard deadline.'} Where a date says 2026, it is last year’s, so you know when to look.</p><ol>${RM.admin(p).map(s => `<li class="${s.exam ? 'ex' : s.key ? 'key1' : ''}"><i></i><span class="wh">${s.m}</span><div><b>${s.t}</b><p>${s.x}${s.g ? ` <a href="../blog/${s.g[0]}/" target="_blank" rel="noopener">${s.g[1]}</a>` : ''}</p></div></li>`).join('')}</ol></section>
   <section class="card pw-pp"><h2>Your ${np} full papers</h2><p class="mute">The steps between first and last paper are a guide. What counts is the direction over three papers, not one bad day.</p><table class="pw-tb"><thead><tr><th>Week</th><th>Paper</th><th>Aim</th><th>My score</th></tr></thead><tbody>${p.papers.map((x, i) => `<tr><td>${x.w + 1}<small>${RM.fmt(p.wk[x.w].from)}</small></td><td>${x.real ? `<b>${x.n}</b>` : x.n}</td><td>${i ? Math.round(T * (np > 1 ? .72 + .28 * i / (np - 1) : 1)) : 'just finish it'}</td><td><input class="in" inputmode="decimal" maxlength="5" aria-label="My score in ${x.n}" data-s="${i}" value="${esc(D.done['s' + i] ?? '')}"></td></tr>`).join('')}</tbody></table><p class="mute small">Keep the Ministry papers for the weeks in this table. They are the only real ones in today’s format, and you can see them for the first time only once.</p></section>
   <section class="card pw-if"><h2>If you fall behind</h2><p class="mute">Almost everyone does at some point. A plan is good when you can come back to it.</p><dl>${[['You lost one week', 'Do not push everything back. Go on with the current week, and give the lost chapters the first part of each day until they are done.'], ['You lost three weeks or more', 'Press “Change my answers”, choose a new start and your real hours, and take the new plan. That is better than carrying a list you no longer believe in.'], ['A chapter stays under 60%', 'Stop reading it. Watch or read a different explanation once, then explain it aloud to someone. Then 20 new questions. If it is still low, leave it for a week and come back.'], ['Your paper scores stand still', 'Look at your lost marks, not at your score. If most are things you did not know, go back to those chapters. If most are careless mistakes, slow down in Biology. If you run out of time, practise sets of 20 in 25 minutes.'], ['You have more time than planned', 'Do not start new books. Do more questions in Biology and Chemistry, where most of the exam comes from.']].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></section>`;
   const prog = () => { const n = p.wk.filter(isOn).length; $('.pw-bar i', m).style.width = n / p.W * 100 + '%'; $('#pwt').textContent = n ? `${n} of ${p.W} weeks finished` : 'Tick each week when you finish it. We save it in your account.'; };
   const save = async (q, back) => { try { D.done = (await planApi(q)).done || {}; } catch (e) { back(); c.oops(e); } prog(); };
   const draw = d => { const box = $('.pw-in', d), w = p.wk[+d.dataset.i]; if (d.open && !box.firstChild) box.innerHTML = inside(w); };
-  const show = (i, y) => { const d = $(`.pw-w[data-i="${i}"]`, m); d.closest('.pw-st').open = true; d.open = true; draw(d); requestAnimationFrame(() => y != null ? scrollTo(0, y) : d.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' })); };
+  const show = (i, y) => { const d = $(`.pw-w[data-i="${i}"]`, m); d.closest('.pw-st').open = true; d.open = true; draw(d); requestAnimationFrame(() => y != null ? scrollTo(0, y) : d.scrollIntoView({ block: 'start', behavior: calm() })); };
   $$('.pw-w', m).forEach(d => d.addEventListener('toggle', () => draw(d)));
+  const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth';
   m.onclick = e => {
+    const go = e.target.closest('[data-go]'); if (go) { e.preventDefault(); if (go.dataset.go === 'w0') return show(0); const x = $('#' + go.dataset.go, m); if (x.tagName === 'DETAILS') x.open = true; return x.scrollIntoView({ block: 'start', behavior: calm() }); }
     const b = e.target.closest('[data-k],[data-lec]'); if (!b || !m.contains(b) || !b.closest('.pw-in')) return; at = { i: b.closest('.pw-w').dataset.i, y: scrollY };
     if (b.dataset.lec) return c.openLec(+b.dataset.lec);
     const [subject, chapters] = BANK[b.dataset.k][b.dataset.j]; c.busy(b, () => c.begin({ kind: 'practice', subject, chapters, n: 10 }));
   };
   m.onchange = e => {
     const t = e.target, d = t.dataset;
-    if (d.w) { const on = t.checked, r = t.closest('.pw-w'); D.done = { ...D.done }; on ? D.done['w' + d.w] = 1 : delete D.done['w' + d.w]; r.classList.toggle('done', on); prog(); save({ week: d.w, on }, () => { on ? delete D.done['w' + d.w] : D.done['w' + d.w] = 1; t.checked = !on; r.classList.toggle('done', !on); }); }
+    if (d.t) { td[d.t] = t.checked; try { localStorage.setItem(TK, JSON.stringify(td)); } catch {} }
+    else if (d.w) { const on = t.checked, r = t.closest('.pw-w'); D.done = { ...D.done }; on ? D.done['w' + d.w] = 1 : delete D.done['w' + d.w]; r.classList.toggle('done', on); prog(); save({ week: d.w, on }, () => { on ? delete D.done['w' + d.w] : D.done['w' + d.w] = 1; t.checked = !on; r.classList.toggle('done', !on); }); }
     else if (d.s) { const v = t.value.trim().replace(',', '.'), was = D.done['s' + d.s] ?? ''; if (v && !(/^-?\d{1,2}(\.\d)?$/.test(v) && +v <= 90 && +v >= -24)) { t.value = was; return say('Write your score as a number up to 90, for example 47.3', true); } t.value = v; save({ paper: d.s, score: v }, () => t.value = was); }
   };
   $('#pwn').onclick = () => show(cur.i); $('#pwc').onclick = () => { Form(m, c); scrollTo(0, 0); };
@@ -219,8 +236,9 @@ function Form(m, c) {
   const starts = [0, 1, 3, 5, 9].map(n => RM.add(mon, 7 * n)); [a.start, keep].forEach(x => { if (x && !starts.some(d => +d === +x) && (keep || x > mon)) starts.push(x); }); starts.sort((x, y) => x - y); if (!starts.some(d => +d === +a.start)) a.start = mon;
   const ds = d => d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate(), seg = (k, v, on) => `<div class="seg" role="group" data-g="${k}">${v.map(([x, n, s]) => `<button type="button" data-v="${x}" aria-pressed="${String(x) === String(on)}">${n}${s ? `<span class="mute small"> ${s}</span>` : ''}</button>`).join('')}</div>`;
   const ticks = Object.keys(D.done).length;
-  m.innerHTML = `<h1>${D.code ? 'Change your plan' : 'Make your plan'}</h1><p class="lead">${D.code ? 'Change what is different now and take the new plan.' : from && had ? 'We filled this in from your free roadmap. Check it and press the button.' : 'Five short questions. Then you get every week and every day until the exam.'}</p>
+  m.innerHTML = `<h1>${D.code ? 'Change your plan' : 'Make your plan'}</h1><p class="lead">${D.code ? 'Change what is different now and take the new plan.' : from && had ? 'We filled this in from your free roadmap. Check it and press the button.' : 'Six short questions. Then you get every week and every day until the exam.'}</p>
   <section class="card pw-f"><div class="stack">
+  <div><label for="pwx0"><b>Where do you live now?</b></label><p class="mute small">It is the start of your map.</p><select class="in" id="pwx0"><option value="">Choose your country</option>${LANDS.map(x => `<option${x === a.country ? ' selected' : ''}>${x}</option>`).join('')}</select></div>
   <div><b>When do you start?</b>${seg('start', starts.map(d => [ds(d), (+d === +mon && mon <= t0 ? 'This week, ' : '') + 'Monday ' + long(d)]), ds(a.start))}</div>
   <div><b>How many hours a week can you study?</b><p class="mute small">Choose what you can keep up on a normal week, not on your best one.</p>${seg('hr', [[6, '6 hours'], [10, '10'], [15, '15'], [20, '20'], [25, '25'], [35, '35', 'full time']], a.hr)}</div>
   <div><b>Any months with little time?</b><p class="mute small">For example school exams. We halve the hours in those weeks. Leave it empty if there are none.</p><div class="seg" id="pwb"></div></div>
@@ -233,7 +251,7 @@ function Form(m, c) {
   if ($('#pwx')) $('#pwx').onclick = () => PlanPage(m, c);
   $('#pws').onclick = e => c.busy(e.target, async () => {
     const st = {}; O.forEach(k => st[k] = +val('s_' + k));
-    const code = RM.code({ ap: g.eu ? 'eu' : 'non_eu', start: start(), hr: +val('hr'), lv: +val('lv'), st, busy: [...off].sort((x, y) => x - y), uni: RM.UNI[g.uni] ? g.uni : '', country: a.country });
+    const code = RM.code({ ap: g.eu ? 'eu' : 'non_eu', start: start(), hr: +val('hr'), lv: +val('lv'), st, busy: [...off].sort((x, y) => x - y), uni: RM.UNI[g.uni] ? g.uni : '', country: $('#pwx0').value });
     take(await planApi({ code })); if (!c.here()) return; await PlanPage(m, c); scrollTo(0, 0);
   });
 }

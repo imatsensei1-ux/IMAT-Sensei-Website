@@ -239,6 +239,46 @@ var RM = (function () {
     ORDER.forEach(function (k) { st[k] = m[5] === k || (m[5] === 'phys' && k === 'math') ? 0 : 1; });
     return { ap: m[1] === 'eu' ? 'eu' : 'non_eu', start: monday(now), hr: PER[m[3]] ? +m[3] : 15, lv: Math.min(2, +m[4]), st: st, busy: [], uni: '', country: country(m[6]) };
   }
-  return { SUB: SUB, ORDER: ORDER, CH: CH, join: join, sum: sum, UNI: UNI, MON: MON, MONTH: MONTH, DAY: DAY, build: build, admin: admin, code: code, decode: decode, monday: monday, add: add, diff: diff, fmt: fmt, day: day, examYear: examYear, readyFor: readyFor, tot: tot };
+  /* The journey from A to Z. The free page and the student login both draw it from here. to(id) gives the link of a stop, or nothing for a plain picture */
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function range(a, b) { return (a.getMonth() === b.getMonth() ? a.getDate() : fmt(a)) + ' to ' + fmt(b); }
+  function journey(p) {
+    var eu = p.a.ap === 'eu', w = p.wk;
+    return {
+      study: p.stages.map(function (s, i) { return { t: s.t, d: range(w[s.f].from, w[s.f + s.n - 1].to), id: 'st' + (i + 1), n: i ? String(i + 1) : 'A' }; }),
+      papers: admin(p).filter(function (x) { return x.map; }),
+      end: [{ t: 'The IMAT', d: 'September ' + p.year, x: 1, id: 'papers' }, { t: eu ? 'National ranking' : 'Results', d: 'late October', id: 'papers' }, { t: eu ? 'Confirm your place' : 'Study visa', d: eu ? 'October, November' : p.year === 2027 ? 'by 31 October' : 'October, November', id: 'papers' }, { t: 'First day in ' + (p.goal.city || 'Italy'), d: 'autumn ' + p.year, n: 'Z' }]
+    };
+  }
+  function heading(p) { var c = p.a.country, city = p.goal.city || 'Italy'; return c && !/^Other/.test(c) && c !== 'Italy' ? 'From ' + esc(c) + ' to medicine in ' + city : 'Your road to medicine in ' + city; }
+  function road(p) { return 'on <b>Monday ' + p.start.getDate() + ' ' + MONTH[p.start.getMonth()] + '</b>. You are ready by <b>' + p.ready.getDate() + ' ' + MONTH[p.ready.getMonth()] + ' ' + p.ready.getFullYear() + '</b>. Between the two lie <b>' + p.W + ' weeks</b>, about <b>' + p.hours + ' hours</b> of study and ' + ['', 'one stage', 'two stages', 'three stages', 'four stages', 'five stages'][p.stages.length] + '.'; }
+  function wrap(t, n) { var o = [], l = ''; t.split(' ').forEach(function (x) { if ((l + ' ' + x).trim().length > n && l) { o.push(l); l = x; } else l = (l + ' ' + x).trim(); }); o.push(l); return o; }
+  function map(p, to, W) {
+    W = W || 1160; to = to || function () {};
+    var small = W < 1100, cw = small ? 8.3 : 9, j = journey(p), n = j.study.length, cols = n + j.end.length, g = (W - 110) / (cols - 1), x = function (i) { return 50 + g * i; }, y1 = 66, low = 0, xe = x(n), h = '', over = '';
+    function open(id) { var u = id && to(id); return u ? '<a href="' + u + '" data-go="' + id + '">' : '<g>'; } function close(id) { return id && to(id) ? '</a>' : '</g>'; }
+    function text(L, cx, y, cls) { return L.map(function (l, i) { return '<text class="nm' + cls + '" x="' + cx + '" y="' + (y + 20 * i) + '" text-anchor="middle">' + esc(l) + '</text>'; }).join(''); }
+    j.study.concat(j.end).forEach(function (s, i) {
+      var cx = x(i), big = s.n === 'Z' || s.n === 'A' || s.x, L = wrap(s.t, Math.max(11, Math.floor(g / cw)));
+      over += open(s.id) + '<circle cx="' + cx + '" cy="' + y1 + '" r="' + (big ? 25 : 19) + '" fill="' + (s.x ? '#4d7cff' : '#fff') + '" stroke="' + (s.x ? '#fff' : i < n ? '#4d7cff' : '#fff') + '" stroke-width="7"/>' + (s.n ? '<text x="' + cx + '" y="' + (y1 + 7) + '" text-anchor="middle" style="fill:#0b1d3a;font:800 ' + (big ? 22 : 18) + 'px var(--hd)">' + s.n + '</text>' : s.x ? '<text x="' + cx + '" y="' + (y1 + 5) + '" text-anchor="middle" style="font:800 13px var(--hd)">IMAT</text>' : '<circle cx="' + cx + '" cy="' + y1 + '" r="6" fill="#0b1d3a"/>');
+      if (s.x) over += '<text class="dt" x="' + cx + '" y="' + (y1 - 38) + '" text-anchor="middle">' + s.d + '</text>';
+      else { over += text(L, cx, y1 + 52, ''); var D = small ? wrap(s.d, 16) : [s.d]; D.forEach(function (d, k) { over += '<text class="dt" x="' + cx + '" y="' + (y1 + 51 + 20 * L.length + 17 * k) + '" text-anchor="middle">' + esc(d) + '</text>'; }); if (i < n) low = Math.max(low, L.length * 20 + D.length * 17); }
+      over += close(s.id);
+    });
+    var y2 = Math.max(214, y1 + 51 + low + 20), px = j.papers.length, g0 = 62, g1 = xe - g * .62, step = px > 1 ? (g1 - g0) / (px - 1) : 0, deep = 0;
+    h += '<path d="M' + x(0) + ' ' + y1 + 'H' + xe + '" stroke="#4d7cff" stroke-width="10" fill="none"/><path d="M' + xe + ' ' + y1 + 'H' + x(cols - 1) + '" stroke="#fff" stroke-width="10" fill="none"/>';
+    h += '<path d="M' + (g0 - 30) + ' ' + y2 + 'H' + (xe - 46) + 'Q' + xe + ' ' + y2 + ' ' + xe + ' ' + (y2 - 46) + 'V' + y1 + '" stroke="#d4a94e" stroke-width="10" fill="none" stroke-linecap="round"/>';
+    j.papers.forEach(function (s, i) { var cx = g0 + step * i, L = wrap(s.map, Math.min(14, Math.max(11, Math.floor(step / cw)))); deep = Math.max(deep, L.length); h += open('papers') + '<circle cx="' + cx + '" cy="' + y2 + '" r="11" fill="#0b1d3a" stroke="#d4a94e" stroke-width="6"/>' + text(L, cx, y2 + 38, ' gd') + '<text class="dt" x="' + cx + '" y="' + (y2 + 37 + 20 * L.length) + '" text-anchor="middle">' + esc(s.md || s.m) + '</text>' + close('papers'); });
+    return '<svg class="jmap' + (small ? ' sm' : '') + '" viewBox="0 0 ' + W + ' ' + (y2 + 44 + 20 * deep) + '" role="img" aria-label="Map of the journey from the first study week to the first day at university">' + h + over + '</svg>';
+  }
+  function mapList(p, to) {
+    to = to || function () {};
+    var j = journey(p), li = [], n = j.study.length, k = 0;
+    function row(cls, id, i, b, s) { var u = id && to(id), x = '<i>' + i + '</i><b>' + esc(b) + '</b><span>' + s + '</span>'; li.push('<li class="' + cls + '">' + (u ? '<a href="' + u + '" data-go="' + id + '">' + x + '</a>' : x) + '</li>'); }
+    j.study.forEach(function (s, i) { row('', s.id, s.n, s.t, s.d); var upto = Math.round((i + 1) * j.papers.length / n), q; while (k < upto) { q = j.papers[k++]; row('p', 'papers', '', q.map, q.m); } });
+    j.end.forEach(function (s) { row(s.x ? 'x' : '', '', s.n || (s.x ? '!' : ''), s.t, s.d); });
+    return '<ol class="jlist">' + li.join('') + '</ol>';
+  }
+  return { SUB: SUB, ORDER: ORDER, CH: CH, join: join, sum: sum, UNI: UNI, MON: MON, MONTH: MONTH, DAY: DAY, build: build, admin: admin, code: code, decode: decode, monday: monday, add: add, diff: diff, fmt: fmt, day: day, examYear: examYear, readyFor: readyFor, tot: tot, heading: heading, road: road, map: map, mapList: mapList };
 })();
 if (typeof module !== 'undefined') module.exports = RM;

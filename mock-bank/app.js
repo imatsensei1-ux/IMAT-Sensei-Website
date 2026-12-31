@@ -1,5 +1,5 @@
-import { $, $$, esc, num, plural, day, ago, clock, mins, store, auth, mb, lectures, lectureVideo, label, figure, say, sheet, theme, line, bars, fill, inDays, resetPages, peek } from './core.js?v=r01jane';
-import { PlanPage, planCard, forgetPlan } from './plan.js?v=r01jane';
+import { $, $$, esc, num, plural, day, ago, clock, mins, store, auth, mb, lectures, lectureVideo, label, figure, say, sheet, theme, line, bars, fill, inDays, resetPages, peek } from './core.js?v=r01janf';
+import { PlanPage, planCard, forgetPlan } from './plan.js?v=r01janf';
 // Stops a smooth scroll that is still running, then goes to the top.
 const toTop = b => { b.style.overflowY = 'hidden'; b.scrollTop = 0; requestAnimationFrame(() => { b.style.overflowY = ''; b.scrollTop = 0; }); };
 const root = $('#root'), IMG = '../assets/img/', L = 'ABCDE';
