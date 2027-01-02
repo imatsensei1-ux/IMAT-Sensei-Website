@@ -190,8 +190,8 @@ nav.open{display:flex}nav a{padding:10px 0}nav .btn{margin-top:8px}}
 </div></section>
 <section class="sec alt" id="free-biology"><div class="wrap fb2">
 <img class="fbcov rv" src="../assets/img/book-biology-2027.webp" alt="Cover of IMAT Biology, second edition 2027, by Yousaf Smaid" width="480" height="679" loading="lazy">
-<div class="rv"><span class="tag" id="bktag">New Year gift: 1 January</span><h2 style="margin-top:14px">Get the IMAT Biology book free</h2>
-<p class="lead" id="bktext">The complete 2027 edition as a PDF. It is our New Year gift to students. Reserve your copy now, and it will be in your inbox on 1 January.</p>
+<div class="rv"><span class="tag" id="bktag">Free download</span><h2 style="margin-top:14px">Get the IMAT Biology book free</h2>
+<p class="lead" id="bktext">The complete 2027 edition as a PDF. Leave your details and download it straight away.</p>
 <ul class="chk"><li>The full book, not a sample</li><li>QR codes and links to 19 free video lectures on YouTube</li><li>Analysis of the 2023 to 2026 past papers</li></ul></div>
 <div class="gate rv" id="bklead"></div>
 </div></section>
@@ -205,7 +205,7 @@ var BK=document.getElementById('bklead'),bkOpen=function(){return Date.now()>=Da
 PL='<a href="https://www.youtube.com/playlist?list=PLc6aziRCDb4Jfz-QSu5lMal3M6HCZUPn_" target="_blank" rel="noopener">19 free Biology lectures</a>',NEXT='<div class="nx"><span class="tag">Your next step</span><h3>Find out what is costing you marks</h3><p>Biology is only 23 of the 60 questions. The free diagnostic checks every section, so you know what to study first.</p><a class="btn" data-next-dx href="../diagnostic/">Take the free diagnostic</a><p class="nxs">30 questions, up to 50 minutes. You get a full report. The book also comes with '+PL+'.</p></div>';
 if(bkOpen()){document.getElementById('bktag').textContent='Free download';document.getElementById('bktext').textContent='The complete 2027 edition as a PDF. Leave your details and download it straight away.'}
 ISLead.mount(BK,{source:'free_book',title:bkOpen()?'Get your copy':'Reserve your copy',emailHint:'your main one, the book is sent here',cta:bkOpen()?'Get the free book':'Reserve my free book',details:function(){return{book:'biology',edition:'2027'}},onDone:function(c){BK.classList.add('dl');
-BK.innerHTML=bkOpen()?'<h3 tabindex="-1">Your book is ready</h3><p>Thank you. Press the button to download it to your phone or computer.</p><a class="btn" href="../assets/books/IMAT-Biology-2027-Yousaf-Smaid.pdf" download>Download the PDF (157 pages, 10 MB)</a>'+NEXT
+BK.innerHTML=bkOpen()?'<h3 tabindex="-1">Your book is ready</h3><p>Thank you. Press the button to download it to your phone or computer. We email you the link too. If you already have our email with the book, we do not send a second one.</p><a class="btn" href="../assets/books/IMAT-Biology-2027-Yousaf-Smaid.pdf" download>Download the PDF (157 pages, 10 MB)</a>'+NEXT
 :'<h3 tabindex="-1">Your copy is reserved</h3><p>'+(c&&c.email?'The book will be in your inbox on 1 January.':'You left no email address, so please come back to this page on 1 January to download the book.')+'</p>'+NEXT;BK.querySelector('h3').focus()}})}</script>
 </main>
 <style>
